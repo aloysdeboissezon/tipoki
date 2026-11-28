@@ -28,7 +28,7 @@ test.describe("About, contact and legal pages", () => {
   test("the footer is translated", async ({ browser }) => {
     const ctx = await browser.newContext({ locale: "es-ES" });
     const page = await ctx.newPage();
-    await openSite(page);
+    await openSite(page, { path: "/?lang=es" });
     await expect(page.locator("#home .sitefoot")).toContainText("Privacidad");
     await expect(page.locator("#home .sitefoot")).toContainText("Aviso");
     await ctx.close();

@@ -20,6 +20,8 @@ function variants(a,tol){let st=Math.pow(10,-Math.max(dec(a),dec(tol)));while(2*
 for(const q of all){if(ref.has(q))continue;const s=S[q.t];if(!s)throw new Error("topic "+q.t);
   if(q.type==="mcq"){ref.set(q,{m:Q.length});Q.push({s,t:"",q:q.q,o:[q.opts[q.a],...q.opts.filter((x,i)=>i!==q.a)],a:0,e:q.exp,d:2})}
   else{ref.set(q,{t:TQ.length});TQ.push({s,q:q.q+(q.unit&&q.unit!=="x"&&!q.q.includes("("+q.unit)?" Answer in "+q.unit+".":""),a:variants(q.a,q.tol).concat(q.unit==="days"||q.unit==="years"?[q.a+" "+q.unit]:[]),num:[q.a,+Math.max(q.tol,Math.abs(q.a)*0.03).toFixed(4)],e:q.exp,d:3})}}
+// difficulty: ranked by the app's own score (wording, answer length, similar options, numbers) instead of one flat level per format
+require("./diffscore").levels(Q,0);require("./diffscore").levels(TQ,1);
 const EXAMS=L.TESTS.map(t=>({n:t.n,t:t.t,min:13,items:t.ix.map(q=>ref.get(q))}));
 (async()=>{
   const {chromium}=require("playwright");const b=await chromium.launch();const p=await b.newPage();
@@ -59,7 +61,7 @@ const TQ=${J(TQ)};
 const FACTS=${J(FACTS)};
 // mock exams: m = index in Q, t = index in TQ; the exam screen offers them next to the random exam
 const EXAMS=${J(EXAMS)};
-return {id:"acct3",group:"esade",title:"Accounting test 3",kw:"accounting compta financial analysis financial statement analysis ratios liquidity solvency debt profitability ROA ROE DuPont market EPS P/E mock exam esade quiz compta 3",subject:"Financial statement analysis: liquidity, long-term debt, profitability and market ratios, with 20 mock exams",lang:"en",sess:SESS,tags:TAGS,unit:["topic","topics","a topic"],balance:true,Q,TQ,facts:FACTS,noExpand:true,exams:EXAMS,examRule:{right:2,wrong:-0.5,max:10}};
+return {id:"acct3",group:"esade",title:"Accounting · Financial analysis",kw:"accounting compta financial analysis financial statement analysis ratios liquidity solvency debt profitability ROA ROE DuPont market EPS P/E mock exam esade quiz compta 3",subject:"Financial statement analysis: liquidity, long-term debt, profitability and market ratios, with 20 mock exams",lang:"en",sess:SESS,tags:TAGS,unit:["topic","topics","a topic"],balance:true,Q,TQ,facts:FACTS,noExpand:true,exams:EXAMS,examRule:{right:2,wrong:-0.5,max:10}};
 })();
 `);
   const sheet={lang:"en",file:"study-sheet-financial-analysis",tag:"Study sheet · Financial analysis",title:"Financial statement<br>analysis",

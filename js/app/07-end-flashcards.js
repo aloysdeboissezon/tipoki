@@ -15,7 +15,7 @@ function renderEnd(){
   if(typeof surveyAsk==="function")surveyAsk();
   if(local.confEnd!==G.created){local.confEnd=G.created;
     const r={c:correct,n:G.deck.length-from,pts:(t.find(x=>x.id===me)||{t:0}).t},played=!!P[me],prev=!played||G.review?bestOf(BANK.id):recordGame(BANK.id,r);
-    local.endRes=played?{r,prev,newDay:markStudyDay()}:null;if(played)addDaily(r.n);
+    local.endRes=played?{r,prev,newDay:markStudyDay()}:null;
     // light confetti, a bigger burst for a new record or a win
     const big=(!G.review&&r.n>=BEST_MIN&&prev&&beats(r,prev))||(mode==="multi"&&myRank===1);
     if(big||(played&&r.c*2>=r.n))setTimeout(()=>confetti(big?160:60),300);sfx("win")}

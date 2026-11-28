@@ -48,6 +48,7 @@ async function setup(page, { accounts = {}, names = {}, local = {} } = {}) {
     }
     return json([]);
   });
+  await page.addInitScript(() => { window.__fullSite = true; });   // the onboarding country picker exists on the full site only
   await page.addInitScript(l => { try { for (const k in l) if (!localStorage.getItem("__init_" + k)) { localStorage.setItem(k, l[k]); localStorage.setItem("__init_" + k, "1"); } } catch (e) {} }, local);
   return server;
 }

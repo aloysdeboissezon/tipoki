@@ -8,6 +8,7 @@
     "test:sql": "bash tools/test-professor-sql.sh && bash tools/test-account-sql.sh"
   },
   "devDependencies": {
-    "@playwright/test": "1.63.0"
+    "@playwright/test": "1.63.0",
+    "axe-core": "^4.14.1"
   }
 }

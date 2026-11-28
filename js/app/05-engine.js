@@ -24,10 +24,18 @@ function playMissed(first){const all=missLive(),f=(first||[]).filter(k=>all.incl
   const keys=shuffle(f).concat(shuffle(all.filter(k=>!f.includes(k)))).slice(0,Math.max(MISS_RUN,f.length));
   if(keys.length)startSolo(keys.map(missItem),{miss:all.length})}
 const MISS_RUN=30;
-function renderMissBtn(){const n=missLive().length;$("missPanel").hidden=!n;$("missN").textContent=n;
+// weak points: the chapters where the student still has missed questions, worst first; a tap replays only that chapter
+function renderWeak(){const box=$("weakList");if(!box)return;box.textContent="";
+  const by={};missLive().forEach(k=>{const it=k[0]==="t"?TQ[+k.slice(1)]:Q[+k.slice(1)],s=it&&it.s;if(s!=null)(by[s]=by[s]||[]).push(k)});
+  const ss=Object.keys(by).sort((a,b)=>by[b].length-by[a].length);box.hidden=ss.length<2;if(ss.length<2)return;
+  const h=el("div","wk-h",tl("Weak points by chapter"));box.appendChild(h);
+  ss.slice(0,5).forEach(s=>{const n=by[s].length,b=el("button","chip wk",sLabel(s)+" · "+(SESS[s]||"")+" — "+tl(n===1?"{n} missed":"{n} missed",{n}));b.type="button";
+    b.onclick=()=>playMissed(by[s]);box.appendChild(b)})}
+function renderMissBtn(){renderWeak();const n=missLive().length;$("missPanel").hidden=!n;$("missN").textContent=n;
   $("missTitle").textContent=n===1?tl("1 missed question"):tl("{n} missed questions",{n});
   $("missBtn").textContent=n>MISS_RUN?tl("Replay {n}",{n:MISS_RUN}):tl(n===1?"Replay it":"Replay them")}
 function writeAnswer(qi,entry){trackMiss(qi,isRight(entry,qi));
+  if(!(P[me]&&P[me].ans&&P[me].ans[qi])&&typeof addDaily==="function")addDaily(1);   // daily goal counts each answer as it is given, not only when the round ends
   P[me]={...(P[me]||{nick:myNick(),country:myCountry(),joined:Date.now()}),ans:{...((P[me]||{}).ans||{}),[qi]:entry}};onPlayers();
   if(mode==="solo"){saveSolo();return}
   const ans=P[me].ans,c=code;

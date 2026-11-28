@@ -49,8 +49,9 @@ function renderQuizGrid(all){
   const fb=$("favBtn");fb.setAttribute("aria-pressed",favOn?"true":"false");fb.classList.toggle("has",favs.length>0);
   const box=$("quizGrid");box.textContent="";
   const rc=recentGet();list=list.map((q,i)=>[q,i]).sort((a,b)=>(favs.includes(b[0].id)-favs.includes(a[0].id))||(rc[b[0].id]||0)-(rc[a[0].id]||0)||(langFit(b[0])-langFit(a[0]))||a[1]-b[1]).map(x=>x[0]);
-  const heart=q=>{const h=el("span","qfav");h.setAttribute("role","button");h.tabIndex=0;const on=favs.includes(q.id);h.setAttribute("aria-pressed",on?"true":"false");h.setAttribute("aria-label",tl(on?"Remove from favorites":"Add to favorites"));h.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.8 4.2 13.4A5 5 0 0 1 11 6.2l1 1 1-1a5 5 0 0 1 6.8 7.2z"/></svg>';
-    const go=e=>{e.stopPropagation();e.preventDefault();favToggle(q.id);renderQuizGrid(lastQuizList)};h.onclick=go;h.onkeydown=e=>{if(e.key==="Enter"||e.key===" ")go(e)};return h};
+  const heart=q=>{const h=el("span","qfav");h.setAttribute("aria-hidden","true");const on=favs.includes(q.id);h.setAttribute("aria-pressed",on?"true":"false");   /* pointer shortcut only: the keyboard and screen-reader way is the "Add to favorites" button of the course screen */
+    h.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.8 4.2 13.4A5 5 0 0 1 11 6.2l1 1 1-1a5 5 0 0 1 6.8 7.2z"/></svg>';
+    const go=e=>{e.stopPropagation();e.preventDefault();favToggle(q.id);renderQuizGrid(lastQuizList)};h.onclick=go;return h};
   list.forEach(q=>{const c=el("button","qcard");c.type="button";c.dataset.hay=quizHay(q);c.dataset.id=q.id;
     const ico=el("span","qico");ico.innerHTML=quizIcon(q);
     const t=el("span","qtxt");t.append(el("b",null,q.title));if(q.subject)t.append(el("small",null,q.subject));const qb=el("span","qbest");qb.hidden=true;t.append(qb);
@@ -230,3 +231,7 @@ if(sb){setMultiNote(true)}else setMultiNote(false);
   try{history.replaceState(null,"",location.pathname)}catch(e){}
   if(sb&&lsGet("socio-nick"))joinGame(c);
   else{$("nick").focus();showErr("joinErr",tl("Enter your first name, then tap Join."));$("joinErr").style.color="var(--hl)"}})();
+
+// favorite button of the course screen (the card hearts are pointer-only so a card holds a single control)
+function renderBankFav(){const b=$("bankFav");if(!b||!BANK)return;const on=favGet().includes(BANK.id);b.setAttribute("aria-pressed",on);b.textContent=tl(on?"Remove from favorites":"Add to favorites")}
+document.addEventListener("click",e=>{if(e.target.id==="bankFav"&&BANK){favToggle(BANK.id);renderBankFav()}});

@@ -34,7 +34,7 @@ function renderExamPanel(){
   EX_LENS.filter(k=>k==="all"||k<n).forEach(k=>{const b=el("button","chip",k==="all"?tl("All ({n})",{n}):String(k));
     b.setAttribute("aria-pressed",exOpt.len===k||(k==="all"&&exOpt.len!=="all"&&exOpt.len>=n));b.onclick=()=>{exOpt.len=k;renderExamPanel()};lc.appendChild(b)});
   const pc=$("exPaceChips");pc.textContent="";
-  EX_PACES.forEach(([s,l])=>{const b=el("button","chip",l);b.setAttribute("aria-pressed",exOpt.pace===s);b.onclick=()=>{exOpt.pace=s;renderExamPanel()};pc.appendChild(b)});
+  EX_PACES.forEach(([s,l])=>{const b=el("button","chip",typeof l==="string"&&/^No /.test(l)?tl(l):l);b.setAttribute("aria-pressed",exOpt.pace===s);b.onclick=()=>{exOpt.pace=s;renderExamPanel()};pc.appendChild(b)});
   const c=exCount();
   if(!mk)$("exSum").textContent=!exOpt.pace?tl(c>1?"{n} questions · no time limit":"1 question · no time limit",{n:c}):tl(c>1?"{n} questions · {d} on the clock":"1 question · {d} on the clock",{n:c,d:exDur(c*exOpt.pace*1000)});
   const h=exHist();$("exBest").hidden=!h.length;

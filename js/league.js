@@ -37,7 +37,7 @@
     const lg=LG&&LG.league!=null?LG.league:0;
     b.innerHTML=gem(lg,22)+"<span></span>";
     const t=b.lastChild,q=pend();
-    t.textContent=LG?lgName(lg)+" · "+(LG.rank?tl("#{r} of {n}",{r:LG.rank,n:LG.n}):tl("{x} XP this week",{x:LG.xp+q})):tl("Weekly league");
+    t.textContent=LG?lgName(lg)+" · "+(LG.rank&&LG.n>=5?tl("#{r} of {n}",{r:LG.rank,n:LG.n}):tl("{x} XP this week",{x:LG.xp+q})):tl("Weekly league");
     b.hidden=!sb;
   }
   // ---- league page
@@ -54,7 +54,7 @@
       const up=L.to>L.from,down=L.to<L.from;
       const note=el("div","lg-last "+(up?"up":down?"down":""));
       note.append(el("b",null,up?tl("Promoted to {name}!",{name:lgName(L.to)}):down?tl("Moved down to {name}",{name:lgName(L.to)}):tl("You stay in {name}",{name:lgName(L.to)})),
-        el("span",null,L.rank?tl("Last week: #{r} of {n}, {x} XP",{r:L.rank,n:L.n,x:L.xp}):tl("Last week: no XP")));
+        el("span",null,L.rank&&L.n>=5?tl("Last week: #{r} of {n}, {x} XP",{r:L.rank,n:L.n,x:L.xp}):tl("Last week: no XP")));
       root.appendChild(note);if(up)confetti(120);
       lsSet(SEEN,L.week);
     }
@@ -63,7 +63,7 @@
     LEAGUES.forEach((_,i)=>{const s=el("span","lg-step"+(i===lg?" cur":i<lg?" done":""));s.innerHTML=gem(i,i===lg?34:24);lad.appendChild(s)});
     root.appendChild(lad);
     const sub=el("p","lg-sub");
-    sub.textContent=xp<=0?tl("Answer questions to earn XP and enter the ranking."):LG.rank?tl("You are #{r} with {x} XP.",{r:LG.rank,n:LG.n,x:xp}):tl("{x} XP, syncing…",{x:xp});
+    sub.textContent=xp<=0?tl("Answer questions to earn XP and enter the ranking."):LG.rank&&LG.n>=5?tl("You are #{r} with {x} XP.",{r:LG.rank,n:LG.n,x:xp}):tl("{x} XP, syncing…",{x:xp});
     root.appendChild(sub);
     if(LG.up||LG.down){const z=el("p","muted lg-rule");z.textContent=(lg<6?tl("Top {k} move up",{k:LG.up}):"")+(lg<6&&LG.down?" · ":"")+(LG.down?tl("bottom {k} move down",{k:LG.down}):"");root.appendChild(z)}
     // board

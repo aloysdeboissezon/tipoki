@@ -8,7 +8,7 @@ test.describe("Home order and favorites", () => {
   test("French interface: French quizzes come first, English ones follow", async ({ browser }) => {
     const ctx = await browser.newContext({ locale: "fr-FR" });
     const page = await ctx.newPage();
-    await openSite(page);
+    await openSite(page, { path: "/?lang=fr" });
     const order = await ids(page);
     expect(order.slice(0, 3)).toEqual(expect.arrayContaining(["gastro"]));
     expect(order.indexOf("gastro")).toBeLessThan(order.indexOf("uspop"));
