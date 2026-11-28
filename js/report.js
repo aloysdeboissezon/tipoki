@@ -8,7 +8,7 @@
   function refresh(){
     if(!G||!BANK||G.status!=="reveal"){box.hidden=true;return}
     const k=missKey(G.qi),done=store().includes(k);
-    box.hidden=false;pick.hidden=true;btn.hidden=false;btn.disabled=done;
+    box.hidden=false;pick.hidden=true;btn.hidden=false;btn.disabled=done;if(fix)fix.hidden=true;
     btn.textContent=done?tl("Thanks, reported"):tl("Report this question");
   }
   btn.onclick=()=>{pick.hidden=!pick.hidden;btn.setAttribute("aria-expanded",!pick.hidden)};
@@ -17,8 +17,14 @@
     const k=missKey(G.qi),why=b.dataset.why;
     const s=store();if(!s.includes(k)){s.push(k);lsSet(lsKey("reported"),JSON.stringify(s.slice(-300)))}
     pick.hidden=true;btn.disabled=true;btn.textContent=tl("Thanks, reported");
+    fixWhy=why;fixKey=k;fix.hidden=false;$("rFixTxt").value="";
     try{await tpkInsert("question_reports",{quiz:BANK.id,q:k,reason:why,player:me})}catch(err){}
   });
+  // optional second step: the student says what the question should say (stored in the 300-character note of the same table)
+  const fix=$("rFixForm");let fixWhy="other",fixKey="";
+  if(fix)fix.addEventListener("submit",async e=>{e.preventDefault();
+    const note=$("rFixTxt").value.trim().slice(0,300);fix.hidden=true;if(!note)return;toast(tl("Thanks, reported"));
+    try{await tpkInsert("question_reports",{quiz:BANK.id,q:fixKey,reason:fixWhy,note,player:me})}catch(err){}});
   const orig=renderReveal;
   renderReveal=function(){orig();refresh()};
 

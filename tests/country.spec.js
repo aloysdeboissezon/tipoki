@@ -7,6 +7,7 @@ async function phone(browser, store, storage, locale = "en-US") {
   const context = await browser.newContext({ locale, serviceWorkers: "block", viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true });
   await connect(context, store);
   const page = await context.newPage();
+  await page.addInitScript(() => { window.__fullSite = true; });   // flags and the country picker exist on the full site only
   await openShared(page, { storage });
   return { context, page };
 }

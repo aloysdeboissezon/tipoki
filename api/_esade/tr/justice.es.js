@@ -150,5 +150,15 @@ TQ:[
 ["Concepto con el que los Estados liberales concilian libertad y seguridad: «___ gestionada»",["movilidad","movilidad gestionada"],"Movilidad gestionada."],
 ["Número de libertades básicas de circulación en el pensamiento liberal clásico (cifra o palabra)",["3","tres"],"Tres: capital, bienes y servicios. La cuarta es la circulación de personas."],
 ["El África precolonial valoraba la riqueza en ___ por encima de la riqueza en cosas",["personas"],"Riqueza en personas."],
-["El ensayo de Mbembe trata de «un ___ sin fronteras» (una palabra)",["mundo"],"«La idea de un mundo sin fronteras.»"]
+["El ensayo de Mbembe trata de «un ___ sin fronteras» (una palabra)",["mundo"],"«La idea de un mundo sin fronteras.»"],
+["¿Qué porcentaje de la población mundial más que duplicaría sus ingresos monetarios entre 2025 y 2100? (número entero, %)",["89","89%","alrededor del 89%"],"Alrededor del 89 %."],
+["Para 2100, la proporción de la mitad inferior de la distribución mundial de la riqueza pasa de cerca del 2 % a cerca de qué porcentaje? (número entero)",["30","30%"],"Alrededor del 30 %."],
+["Para mantenerse por debajo de 2 °C, los combustibles fósiles deben caer por debajo de qué porcentaje de la demanda mundial de energía en 2050? (número entero)",["20","20%"],"20 %."],
+["La proporción de horas de trabajo mundiales dedicadas a educación y salud pasa del 11 % actual a qué porcentaje en 2100? (número entero)",["43","43%"],"43 % en 2100."],
+["El impuesto global sobre la riqueza sube hasta qué tipo anual para los milmillonarios? (número entero, %)",["20","20%"],"20 % anual."],
+["El Fondo Soberano Mundial se estabiliza en torno a qué porcentaje del capital mundial? (número entero)",["10","10%"],"Alrededor del 10 %."],
+["¿Qué monopolio dice Mbembe que sostiene a todos los demás? (una palabra: monopolio de la ___)",["tributación","fiscalidad","impuestos","recaudación de impuestos"],"El monopolio de la tributación."],
+["¿En qué país dice Mbembe que ha trabajado con un Ministerio del Interior sobre migraciones interafricanas?",["Sudáfrica","Africa del Sur","África del Sur"],"Sudáfrica."],
+["¿Qué antropólogo se cita por su estudio de las cosmogonías dogon? (apellido)",["Griaule","Marcel Griaule"],"Marcel Griaule."],
+["Según Mbembe, ¿cuál era el principio primordial de organización espacial en el África precolonial? (dos palabras: ___ continuo)",["movimiento","movimiento continuo","movilidad"],"El movimiento continuo."]
 ]};

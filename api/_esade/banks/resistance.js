@@ -194,6 +194,16 @@ ty(5,"Term for the degree to which welfare services are free from the market (on
 ty(5,"British scholar of citizenship who identified civil, political and social rights (surname)",["Marshall","T. H. Marshall","Thomas Humphrey Marshall"],"T. H. Marshall (1893–1981).");
 ty(6,"UK Secretary of State for Work and Pensions who designed Universal Credit (surname)",["Duncan Smith","Iain Duncan Smith","Duncan-Smith"],"Iain Duncan Smith, who founded the Centre for Social Justice in 2004.");
 ty(6,"Annual benefit cap per household (in pounds) set by the Welfare Reform Act 2012",["26,000","26000","£26,000","26 000"],"£26,000 a year.");
+ty(1,"How many years had Omar al-Bashir been in power when the 2018–2019 Sudanese Revolution began? (number)",["30","thirty"],"Thirty years.");
+ty(1,"Over what percentage of Norwegian teachers refused, went on strike or taught underground against the Nazi education plan? (whole number)",["83","83%","over 83%"],"Over 83%.");
+ty(2,"What proposed tax triggered Lebanon's October Revolution in 2019? (one word: the app it targeted)",["WhatsApp","tax on WhatsApp","a tax on WhatsApp","WhatsApp tax"],"A proposed tax on WhatsApp calls.");
+ty(2,"Mark Beissinger's name for regional waves such as the Eastern European color revolutions: ___ revolutions",["modular","modular revolutions"],"Modular revolutions.");
+ty(2,"In the Belgioioso and Chenoweth study (2019), momentum is defined as mass times ___",["velocity","speed"],"Mass times velocity.");
+ty(2,"About what percentage of the vote did the “No” win in Pinochet's 1988 referendum? (whole number)",["56","56%"],"Nearly 56%.");
+ty(3,"How many wedges does the “Spectrum of Allies” exercise by the group 350 contain? (number)",["5","five"],"Five wedges.");
+ty(4,"From 1945 to 2014, how many resistance campaigns surpassed the 3.5% threshold (out of 389)? (number)",["18","eighteen"],"18 of 389, less than 5%.");
+ty(5,"In 2005, tax revenues in Sweden represented about what percentage of GDP? (nearest whole number)",["51","51%","51.1"],"About 51.1% of GDP.");
+ty(5,"Which country is the best example of a liberal welfare regime?",["USA","United States","US","United States of America","America"],"The USA.");
 
 // Flashcards: [unit, group, kind(p=person, c=concept), term, definition, accepted spellings]
 const FACTS=[

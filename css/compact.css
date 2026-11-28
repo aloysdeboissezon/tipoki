@@ -408,3 +408,13 @@ html.space-esade #esadeBtn{display:none!important}
 /* the pinned action bar must never cover the "X questions · Y cards" line of the last chapter tiles */
 .showcase{padding-bottom:20px}
 .sctile{scroll-margin-bottom:110px}
+
+/* ESADE space: courses only. No music player, no country flags or country pickers. */
+html.space-esade #musicBtn,html.space-esade #music,html.space-esade .country-sel,html.space-esade label[for="onbCountry"],html.space-esade .flag{display:none!important}
+.reportfix{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.reportfix textarea{width:100%;font:inherit;padding:10px;border-radius:12px;border:2px solid var(--line,#d9d6ee);background:var(--card);color:var(--ink);resize:vertical}
+.bk-review{display:inline-block;margin-top:6px;padding:4px 10px;border-radius:99px;font-size:13px;font-weight:800;background:#e3f8ee;color:#0b5a3a}
+:root[data-theme="dark"] .bk-review{background:#12392b;color:#8ff0c4}
+.misspanel .weak{grid-column:1/-1;flex:1 0 100%;display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.misspanel .wk-h{flex:1 0 100%;font-weight:800;font-size:14px}
+.misspanel .chip.wk{white-space:normal;text-align:left}

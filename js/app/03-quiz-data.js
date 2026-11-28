@@ -260,7 +260,8 @@ function cut(s,n){s=plainText(s);if(s.length<=n)return s;s=s.slice(0,n);return s
 function renderBankUI(){
   $("bankTitle").textContent=BANK.title;
   $("bankIco").innerHTML=quizIcon(BANK);
-  $("bankSub").textContent=BANK.subject||"";
+  $("bankSub").textContent=BANK.subject||"";if(typeof renderBankFav==="function")renderBankFav();
+  {const rv=(window.BANK_REVIEWS||{})[BANK.id],bx=$("bankReview");if(bx){bx.hidden=!rv;bx.textContent=rv?"✓ "+tl("Content reviewed by {name}",{name:rv.by})+(rv.at?" · "+rv.at:""):""}}
   try{$("qCount").textContent=(Q.length+TQ.length).toLocaleString(LOCALE)}catch(e){}
   const w=BANK.ticker||(BANK.facts||[]).map(f=>f[3]).filter(t=>t&&t.length<=28);
   $("sessLbl").textContent=unit(1).charAt(0).toUpperCase()+unit(1).slice(1);

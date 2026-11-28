@@ -122,8 +122,8 @@
     <div><button class="btn ghost back" id="topicBack">← Other courses</button></div>
     <div class="panel bankpanel">
       <div class="bk-ico" id="bankIco" aria-hidden="true"></div>
-      <div class="bk-main"><div class="muted" style="font-size:14px;font-weight:700">You're studying</div><h2 id="bankTitle"></h2><div class="muted" id="bankSub"></div><div class="bk-best" id="bankBest" hidden></div></div>
-      <div class="row"><button class="btn ghost" id="sheetBtn" hidden>Study sheet</button><button class="btn ghost" id="shareQuizBtn" hidden>Share</button></div>
+      <div class="bk-main"><div class="muted" style="font-size:14px;font-weight:700">You're studying</div><h2 id="bankTitle"></h2><div class="muted" id="bankSub"></div><div class="bk-review" id="bankReview" hidden></div><div class="bk-best" id="bankBest" hidden></div></div>
+      <div class="row"><button class="btn ghost" id="bankFav" type="button" aria-pressed="false">Add to favorites</button><button class="btn ghost" id="sheetBtn" hidden>Study sheet</button><button class="btn ghost" id="shareQuizBtn" hidden>Share</button></div>
       <p class="muted bk-foot"><span id="qCount"></span> questions: multiple choice, true/false and typed answers (typos forgiven). The faster and more accurately you answer, the more you score.</p>
     </div>
     <section class="showcase" id="showcase" aria-labelledby="scTitle">
@@ -141,6 +141,7 @@
       <div class="ms-n" id="missN" aria-hidden="true">0</div>
       <div class="ms-main"><h2 id="missTitle">Missed questions</h2><div class="muted">Get one right and it leaves the list.</div></div>
       <button class="btn dark" id="missBtn">Replay them</button>
+      <div class="weak" id="weakList" role="group" aria-label="Weak points by chapter" hidden></div>
     </div>
     <div class="panel flagpanel" id="flagPanel" hidden>
       <div class="fl-n" id="flagN" aria-hidden="true">0</div>
@@ -350,6 +351,7 @@
     <div class="reportbox" id="rReportBox" hidden>
       <button type="button" class="linkbtn" id="rReport" aria-expanded="false">Report this question</button>
       <div class="reportpick" id="rReportPick" hidden><button type="button" class="chip" data-why="wrong">Wrong answer</button><button type="button" class="chip" data-why="ambiguous">Ambiguous</button><button type="button" class="chip" data-why="typo">Typo</button><button type="button" class="chip" data-why="other">Other</button></div>
+      <form class="reportfix" id="rFixForm" hidden><label class="label" for="rFixTxt">What should it say? (optional)</label><textarea id="rFixTxt" maxlength="300" rows="2" placeholder="The correct answer, or what is wrong"></textarea><button type="submit" class="btn ghost">Send correction</button></form>
     </div>
     <div class="label">Leaderboard</div>
     <div class="board" id="rBoard"></div>
@@ -467,6 +469,7 @@
 <script defer src="js/qicons.js?v=20261118b"></script>
 <script defer src="js/catalog.js?v=20261118b"></script>
 <script defer src="js/qmeta.js?v=20261118b"></script>
+<script defer src="js/reviews.js?v=20261128a"></script>
 <script defer src="js/offline.js?v=20261105b"></script>
 <script defer src="js/course.js?v=20261112a"></script>
 <script defer src="js/banks/culture.js?v=20261105b"></script>

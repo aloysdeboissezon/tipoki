@@ -2,14 +2,19 @@ const { test, expect } = require("@playwright/test");
 const { openSite, openQuiz } = require("./helpers");
 
 test.describe("Spanish interface", () => {
-  test("the browser's Spanish is detected and the interface is in Spanish", async ({ browser }) => {
+  test("a Spanish browser still starts in English; ?lang=es opens the Spanish interface", async ({ browser }) => {
+    const ctx0 = await browser.newContext({ locale: "es-ES" });
+    const p0 = await ctx0.newPage();
+    await openSite(p0);
+    await expect(p0.locator("html")).toHaveAttribute("lang", "en");
+    await ctx0.close();
     const ctx = await browser.newContext({ locale: "es-ES" });
     const page = await ctx.newPage();
-    await openSite(page);
+    await openSite(page, { path: "/?lang=es" });
     await expect(page.locator("html")).toHaveAttribute("lang", "es");
     await expect(page.locator("body")).toContainText("¿Qué quieres estudiar?");
     await expect(page.locator("#langBtn .bt")).toHaveText("ES");
-    expect(await page.evaluate(() => [...tlMissing].filter(k => !(k in ES) && !/^(Aa|FR|https?:.*)$/.test(k)))).toEqual([]);
+    expect(await page.evaluate(() => [...tlMissing].filter(k => !(k in ES) && !/^(Aa|FR|https?:.*|qwebbo.*)$/.test(k)))).toEqual([]);
     await ctx.close();
   });
 
@@ -40,14 +45,14 @@ test.describe("Spanish interface", () => {
 });
 
 test.describe("Korean interface", () => {
-  test("the browser's Korean is detected and the interface is in Korean", async ({ browser }) => {
+  test("?lang=ko opens the Korean interface", async ({ browser }) => {
     const ctx = await browser.newContext({ locale: "ko-KR" });
     const page = await ctx.newPage();
-    await openSite(page);
+    await openSite(page, { path: "/?lang=ko" });
     await expect(page.locator("html")).toHaveAttribute("lang", "ko");
     await expect(page.locator("body")).toContainText("무엇을 공부할까요?");
     await expect(page.locator("#langBtn .bt")).toHaveText("KO");
-    expect(await page.evaluate(() => [...tlMissing].filter(k => !(k in KO) && !/^(Aa|FR|https?:.*)$/.test(k)))).toEqual([]);
+    expect(await page.evaluate(() => [...tlMissing].filter(k => !(k in KO) && !/^(Aa|FR|https?:.*|qwebbo.*)$/.test(k)))).toEqual([]);
     await ctx.close();
   });
 
@@ -103,7 +108,7 @@ test.describe("Quiz names in every interface language", () => {
     test(`home cards and the opened quiz show the ${lang} names`, async ({ browser }) => {
       const ctx = await browser.newContext({ locale });
       const page = await ctx.newPage();
-      await openSite(page);
+      await openSite(page, { path: "/?lang=" + lang });
       await expect(page.locator("html")).toHaveAttribute("lang", lang);
       const names = await page.evaluate(() => quizList().reduce((o, q) => (o[q.id] = q.title, o), {}));
       for (const [id, w] of Object.entries(wants)) expect(names[id]).toContain(w);
@@ -128,11 +133,11 @@ test.describe("?lang= in the address", () => {
     });
   }
 
-  test("an unknown code falls back to the browser language; the URL wins over a saved choice", async ({ browser }) => {
+  test("an unknown code falls back to English; the URL wins over a saved choice", async ({ browser }) => {
     const ctx = await browser.newContext({ locale: "es-ES" });
     const page = await ctx.newPage();
     await openSite(page, { path: "/?lang=xyz" });
-    await expect(page.locator("html")).toHaveAttribute("lang", "es");
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await page.goto("/?lang=kor");
     await expect(page.locator("html")).toHaveAttribute("lang", "ko");
     await page.goto("/");   // saved from the link

@@ -172,5 +172,15 @@ TQ:[
 ["Término para el grado en que los servicios de bienestar están libres del mercado (una palabra)",["desmercantilización","desmercantilizacion","decommodification"],"Desmercantilización: el bienestar se presta públicamente y no depende de los ingresos."],
 ["Estudioso británico de la ciudadanía que identificó los derechos civiles, políticos y sociales (apellido)",["Marshall","T. H. Marshall","Thomas Humphrey Marshall"],"T. H. Marshall (1893–1981)."],
 ["Secretario de Estado británico de Trabajo y Pensiones que diseñó el Crédito Universal (apellido)",["Duncan Smith","Iain Duncan Smith","Duncan-Smith"],"Iain Duncan Smith, que fundó el Centro para la Justicia Social en 2004."],
-["Tope anual de prestaciones por hogar (en libras) fijado por la Ley de Reforma del Bienestar de 2012",["26.000","26000","£26.000","26 000"],"26.000 libras al año."]
+["Tope anual de prestaciones por hogar (en libras) fijado por la Ley de Reforma del Bienestar de 2012",["26.000","26000","£26.000","26 000"],"26.000 libras al año."],
+["¿Cuántos años llevaba Omar al-Bashir en el poder cuando comenzó la revolución sudanesa de 2018–2019? (número)",["30","treinta"],"Treinta años."],
+["¿Qué porcentaje de maestros noruegos se negó, hizo huelga o enseñó en la clandestinidad contra el plan educativo nazi? (número entero)",["83","83%","más del 83%"],"Más del 83 %."],
+["¿Qué impuesto propuesto desencadenó la Revolución de Octubre del Líbano en 2019? (una palabra: la aplicación a la que afectaba)",["WhatsApp","impuesto a WhatsApp","un impuesto a WhatsApp","impuesto sobre WhatsApp"],"Un impuesto propuesto a las llamadas de WhatsApp."],
+["Nombre que da Mark Beissinger a las olas regionales como las revoluciones de colores de Europa del Este: revoluciones ___",["modulares","modular"],"Revoluciones modulares."],
+["En el estudio de Belgioioso y Chenoweth (2019), el impulso se define como masa multiplicada por ___",["velocidad"],"Masa por velocidad."],
+["¿Aproximadamente qué porcentaje de los votos obtuvo el «No» en el referéndum de Pinochet de 1988? (número entero)",["56","56%"],"Casi el 56 %."],
+["¿Cuántas cuñas tiene el ejercicio «Espectro de aliados» del grupo 350? (número)",["5","cinco"],"Cinco cuñas."],
+["Entre 1945 y 2014, ¿cuántas campañas de resistencia superaron el umbral del 3,5 % (de 389)? (número)",["18","dieciocho"],"18 de 389, menos del 5 %."],
+["En 2005, ¿qué porcentaje del PIB representaban los ingresos fiscales de Suecia? (número entero más próximo)",["51","51%","51,1","51.1"],"Alrededor del 51,1 % del PIB."],
+["¿Qué país es el mejor ejemplo de régimen de bienestar liberal?",["EE. UU.","Estados Unidos","EEUU","USA","EE.UU."],"Estados Unidos."]
 ]};

@@ -6,7 +6,7 @@
 // A key can start with "context|" when the same English word needs two French ones (e.g. "verdict|Wrong").
 // Quizzes follow the language too when they ship a translation (js/banks/tr/<id>.<lang>.js, see applyTr in js/app/03-quiz-data.js); without one their questions stay in the quiz's own language.
 // Spanish lives in js/i18n-es.js and Korean in js/i18n-ko.js (same keys, loaded first). Same rules: a new English text needs a key in FR, ES and KO.
-// The choice is saved per device in "tpk-lang"; without one, the browser's language decides.
+// The choice is saved per device in "tpk-lang"; without one, English (ESADE teaches in English); a visitor picks another language with the language button or ?lang=.
 var LANGS=["en","fr","es","ko"];
 // ?lang=fr / ?lang=fra / ?lang=fre (2-letter or 3-letter ISO 639 codes, any case, "fr-FR" too) sets the language of a shared link; it wins over the saved choice and is then saved
 var LANG3={eng:"en",fra:"fr",fre:"fr",spa:"es",kor:"ko"};
@@ -16,8 +16,6 @@ var LANG=(function(){
   var u=tpkLangParam();if(u){try{localStorage.setItem("tpk-lang",u)}catch(e){}return u}
   var s=null;try{s=localStorage.getItem("tpk-lang")}catch(e){}
   if(LANGS.indexOf(s)>=0)return s;
-  var l=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""]);
-  for(var i=0;i<l.length;i++){var c=String(l[i]).slice(0,2).toLowerCase();if(LANGS.indexOf(c)>=0)return c}
   return "en";
 })();
 var LOCALE={en:"en-US",fr:"fr-FR",es:"es-ES",ko:"ko-KR"}[LANG];
@@ -654,6 +652,13 @@ var FR={
 "Reconnecting…":"Reconnexion…",
 "The host left the game, you are now running it":"L'hôte a quitté la partie, c'est toi qui la diriges maintenant",
 "Report this question":"Signaler cette question",
+"Skip to content":"Aller au contenu",
+"Weak points by chapter":"Points faibles par chapitre",
+"{n} missed":"{n} ratée(s)",
+"Content reviewed by {name}":"Contenu relu par {name}",
+"What should it say? (optional)":"Que faut-il corriger ? (facultatif)",
+"The correct answer, or what is wrong":"La bonne réponse, ou ce qui est faux",
+"Send correction":"Envoyer la correction",
 "Did this help you revise?":"Est-ce que ça vous a aidé à réviser ?",
 "Thank you!":"Merci !",
 "1 = not at all · 5 = a lot":"1 = pas du tout · 5 = beaucoup",

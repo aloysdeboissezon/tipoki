@@ -179,6 +179,16 @@ m(1,"Who loses?","In the report's analysis, where do those who lose monetary inc
 m(5,"Spatial principle","What was the primordial principle of spatial organization in precolonial Africa, according to Mbembe?","Continuous movement",["Fixed settlement around a central capital city","Control of strategic points along the frontiers","Natural frontiers such as rivers and mountains"],"Movement was the driving force of the production of space; places were not described by points or lines.",2);
 ty(5,"Precolonial Africa valued wealth in ___ over wealth in things",["people"],"Wealth in people.");
 ty(5,"Mbembe's essay is about “a borderless ___” (one word)",["world"],"“The idea of a borderless world.”");
+ty(1,"What share of the world's population would more than double its monetary income between 2025 and 2100? (whole number, %)",["89","89%","about 89%"],"About 89%.");
+ty(1,"By 2100 the share of the bottom half of the world's wealth distribution rises from about 2% to about what percentage? (whole number)",["30","30%"],"About 30%.");
+ty(2,"To stay below 2°C, fossil fuels must fall below what percentage of global energy demand by 2050? (whole number)",["20","20%"],"20%.");
+ty(2,"The share of global working hours devoted to education and health rises from 11% today to what percentage in 2100? (whole number)",["43","43%"],"43% in 2100.");
+ty(3,"The global wealth tax rises up to what annual rate on billionaires? (whole number, %)",["20","20%"],"20% per year.");
+ty(3,"The World Sovereign Fund stabilizes at about what percentage of the world capital stock? (whole number)",["10","10%"],"About 10%.");
+ty(4,"Which monopoly does Mbembe say everything else depends on? (one word: ___ monopoly over...)",["taxation","tax"],"The monopoly over taxation.");
+ty(4,"In which country does Mbembe say he has worked with a Home Affairs department on inter-African migrations?",["South Africa"],"South Africa.");
+ty(5,"Which anthropologist is cited for his study of the Dogon cosmogonies? (surname)",["Griaule","Marcel Griaule"],"Marcel Griaule.");
+ty(5,"According to Mbembe, what was the primordial principle of spatial organization in precolonial Africa? (two words: continuous ___)",["movement","continuous movement","mobility"],"Continuous movement.");
 
 // Flashcards: [unit, group, kind(p=person, c=concept), term, definition, accepted spellings]
 const FACTS=[
