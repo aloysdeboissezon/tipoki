@@ -1,0 +1,74 @@
+/* =====================================================================
+   Calm look (loaded last): one colour per SUBJECT instead of per card, a quiet background, a short top bar,
+   a compact home, readable greys, no red on answer A. The ESADE space is the sober version (flat neutral background).
+   ===================================================================== */
+:root{
+  --a0:#7A3FD0; --s0:#56299C;      /* answer A: purple (red means "wrong" everywhere else) */
+  --a1:#1F6FE0; --s1:#1A55A8;      /* B: blue */
+  --a2:#FFC21A; --s2:#B07F00;      /* C: amber */
+  --a3:#158A4A; --s3:#0F5E33;      /* D: green */
+  --muted:#4A4F61;
+  --subj-soc-a:#5B3FE0; --subj-soc-b:#7A62F0;
+  --subj-acc-a:#0C7563; --subj-acc-b:#16907B;
+  --subj-stat-a:#2152C4; --subj-stat-b:#3A6FE0;
+  --subj-oth-a:#7A4A0B; --subj-oth-b:#9A6313;
+}
+:root[data-theme="dark"]{--muted:#B4B2D0;
+  --subj-soc-a:#4B35B8; --subj-soc-b:#6650D8; --subj-acc-a:#0B6556; --subj-acc-b:#13806D;
+  --subj-stat-a:#1B45A6; --subj-stat-b:#2F5FC9; --subj-oth-a:#6A3F09; --subj-oth-b:#855510}
+
+/* 1. quiet background: a faint violet wash, no rainbow */
+body::before{background:radial-gradient(42% 36% at 16% 8%,rgba(109,80,245,.16),transparent 70%),radial-gradient(36% 30% at 90% 10%,rgba(109,80,245,.08),transparent 70%)!important;animation:none!important}
+:root[data-theme="dark"] body::before{background:radial-gradient(42% 36% at 16% 8%,rgba(122,99,255,.22),transparent 70%)!important}
+html.space-esade body::before{background:none!important}
+html.space-esade body{background:#F6F6F9}
+html.space-esade[data-theme="dark"] body{background:#131320}
+
+/* one colour + one icon per subject */
+.quizgrid .qcard[data-subj]{--c1:var(--subj-oth-a);--c2:var(--subj-oth-b);--ink:#fff}
+.quizgrid .qcard[data-subj=soc]{--c1:var(--subj-soc-a);--c2:var(--subj-soc-b)}
+.quizgrid .qcard[data-subj=acc]{--c1:var(--subj-acc-a);--c2:var(--subj-acc-b)}
+.quizgrid .qcard[data-subj=stat]{--c1:var(--subj-stat-a);--c2:var(--subj-stat-b)}
+.qchip[data-subj]{--a:var(--subj-oth-a);--b:var(--subj-oth-b);--ci:#fff}
+.qchip[data-subj=soc]{--a:var(--subj-soc-a);--b:var(--subj-soc-b)}
+.qchip[data-subj=acc]{--a:var(--subj-acc-a);--b:var(--subj-acc-b)}
+.qchip[data-subj=stat]{--a:var(--subj-stat-a);--b:var(--subj-stat-b)}
+.qico svg.subj-ico,.qchip-l svg.subj-ico{width:70%;height:70%;fill:none;stroke:var(--c1,var(--a));stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.quizgrid .qcard,.qchip{box-shadow:0 8px 18px -14px rgba(23,22,43,.5)!important}
+
+/* 3. top bar: logo, sign in, dark mode, options. Music, text size, language and sound live in Options. */
+#sizeBtn,#langBtn,#soundBtn,#musicBtn{display:none!important}
+
+/* 4. no ESADE logo repeated on every card */
+.qcard .qesade{display:none!important}
+
+/* 5. the pinned bottom bar never hides the end of a page */
+.wrap{padding-bottom:120px!important}
+.qcard .qtxt small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;text-overflow:clip}
+
+/* 6. readability: two-line subtitles, stronger greys, no tiny text */
+.qcard small,.qchip small,.sc-m,.muted,.note,.label,#status{font-size:max(14px,1em)}
+.qcard small{font-size:15px;line-height:1.3;opacity:1}
+
+/* 2. compact home: hero (goal) then weak points, courses, then one social block */
+#home:not([hidden]){display:flex!important;flex-direction:column;gap:12px}
+#home .hero{order:0;padding:14px 18px;min-height:0}
+#home .hero>p:not(.streak){display:none}
+#home .hero .slogan{font-size:clamp(22px,5vw,30px);margin:0}
+#home .hero::after,#home .hero .mark,#home .hero svg.hero-art{display:none!important}
+#home #weakHome{order:1}#home #resumeHome{order:2}#home #pickPanel{order:3}#home #homeSocial{order:4}#home .tour{order:5;grid-column:auto}#home #meHome{order:6}#home #multiNote{order:7}#home .sitefoot{order:9}
+#home .tour-btn{width:auto;height:auto;min-height:0;flex-direction:row;padding:10px 16px;gap:10px;justify-content:center}
+#home #homeSocial{display:flex;flex-direction:column;gap:8px;padding:12px;background:var(--card);border:2px solid var(--line);border-radius:24px}
+#home #homeSocial>.panel{box-shadow:none;border:0;background:transparent;padding:0;margin:0}
+#home #homeSocial .accard{padding:8px 10px;border-width:1px}
+#home #homeSocial .leaguechip{width:100%}
+#home #joinPanel{order:0}
+.weakhome{padding:14px 16px}
+.weakhome h2{margin:0 0 8px;font-size:18px}
+.weakhome .chip{margin:0 6px 6px 0;white-space:normal;text-align:left}
+
+/* 8. sober ESADE mode: flat hero, no glow */
+html.space-esade #home .hero{background:var(--hl)!important;box-shadow:none!important}
+html.space-esade .quizgrid .qcard::before,html.space-esade .quizgrid .qcard::after{display:none}
+html.space-esade .quizgrid .qcard{background:var(--c1)!important}
+@media(max-width:560px){#themeBtn{display:inline-grid!important}}

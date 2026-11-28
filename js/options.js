@@ -33,10 +33,11 @@ function build(){
   rows.textContent="";items.length=0;
   items.push(toggle(tl("Sound effects"),()=>soundOn,()=>{$("soundBtn").click()}));
   items.push(toggle(tl("Vibration"),hapticOn,()=>{set("tpk-haptic",hapticOn()?"off":"on");if(hapticOn()&&navigator.vibrate)navigator.vibrate(40)}));
+  items.push(toggle(tl("Confetti"),()=>{const c=get("tpk-confetti");return c?c==="on":!!window.__fullSite},()=>{const c=get("tpk-confetti");const on=c?c==="on":!!window.__fullSite;set("tpk-confetti",on?"off":"on")}));
   items.forEach(i=>rows.appendChild(i.row));
   // shortcuts to the settings that live elsewhere
   const sh=document.createElement("div");sh.className="opt-links";
-  [["sizeBtn",tl("Text size")],["themeBtn",tl("Theme")]].forEach(([id,t])=>{
+  [["sizeBtn",tl("Text size")],["themeBtn",tl("Theme")],["musicBtn",tl("Music")]].forEach(([id,t])=>{
     const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=t;b.onclick=()=>{const e=$(id);e&&e.click()};sh.appendChild(b)});
   tpkLangPick().forEach(b=>sh.appendChild(b));   // EN / FR / ES chips
   rows.appendChild(row(tl("Display"),sh));

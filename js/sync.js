@@ -125,8 +125,8 @@ const topr=document.querySelector(".topr"),acc=document.createElement("button");
 if(topr)topr.insertBefore(acc,topr.firstChild);
 const card=document.createElement("div");card.className="panel accard";card.id="accCard";card.hidden=true;
 const home=document.getElementById("home"),heroEl=home&&home.querySelector(".hero");
-const meH=home&&document.getElementById("meHome");   // under the course list and friend code, not above them
-if(home)home.insertBefore(card,meH||(heroEl?heroEl.nextSibling:home.firstChild));
+const soc=document.getElementById("homeSocial");   // grouped with the friend code and the league, under the course list
+if(soc)soc.appendChild(card);else if(home)home.insertBefore(card,heroEl?heroEl.nextSibling:home.firstChild);
 const NUDGE="qwebbo-nudge";
 function nudgeOff(){const t=+get(NUDGE)||0;return Date.now()-t<3*864e5}
 function renderEntry(){

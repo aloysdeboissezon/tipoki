@@ -640,6 +640,8 @@ var KO={
 "Reconnecting…":"다시 연결하는 중…",
 "The host left the game, you are now running it":"방장이 나가서 이제 내가 게임을 진행해요",
 "Report this question":"이 문제 신고",
+"My weak points":"내 약점",
+"Confetti":"폭죽 효과",
 "Skip to content":"본문으로 건너뛰기",
 "Weak points by chapter":"단원별 약점",
 "{n} missed":"{n}개 오답",

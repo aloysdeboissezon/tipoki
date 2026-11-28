@@ -3,17 +3,18 @@ const { test, expect } = require("@playwright/test");
 const { openSite } = require("./helpers");
 
 test.describe("Home page cleanup", () => {
-  test("ESADE cards start with the subject, show the ESADE logo left of the heart", async ({ page }) => {
+  test("ESADE cards start with the subject and carry no repeated ESADE logo", async ({ page }) => {
     await openSite(page);
     await page.locator("#esadeBtn").click();
     const titles = await page.locator("#quizGrid .qcard b").allTextContents();
     expect(titles).toEqual(expect.arrayContaining(["Sociology · Sessions 1–10", "Sociology · Sessions 14–15", "Accounting · Consolidation", "Statistics · Unit 5: Linear Regression"]));
     expect(titles.join("|")).not.toMatch(/Training|Socio Trivia|Quiz 2/);
-    const card = page.locator('#quizGrid .qcard[data-id="regression"]');
-    await expect(card.locator("img.qesade")).toHaveAttribute("alt", "ESADE");
-    const a = await card.locator(".qesade").boundingBox(), h = await card.locator(".qfav").boundingBox();
-    expect(a.x + a.width).toBeLessThanOrEqual(h.x + 1);
-    expect(Math.abs(a.y - h.y)).toBeLessThan(12);   // cards scale while the carousel settles
+    await expect(page.locator("#quizGrid img.qesade")).toHaveCount(0);   // the logo is not repeated on every card
+    // one colour per subject: all sociology cards share it, accounting differs
+    const subj = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll("#quizGrid .qcard")].map(c => [c.dataset.id, c.dataset.subj])));
+    expect(subj.socio).toBe(subj.populism);
+    expect(subj.compta2).toBe(subj.acct3);
+    expect(new Set([subj.socio, subj.compta2, subj.regression]).size).toBe(3);
     await page.locator("#esadeBtn").click();
     await expect(page.locator("#quizGrid .qesade")).toHaveCount(0);   // normal quizzes carry no ESADE logo
   });
@@ -24,7 +25,7 @@ test.describe("Home page cleanup", () => {
     const boxes = () => page.evaluate(() => Object.fromEntries(["#joinPanel", "#pickPanel", "#joinPanel .join-t", "#codeBoxes", "#joinBtn"].map(s => { const r = document.querySelector(s).getBoundingClientRect(); return [s, { x: r.x, y: r.y, width: r.width, height: r.height }]; })));
     await expect.poll(async () => { const a = await boxes(); await page.waitForTimeout(200); const b = await boxes(); return Object.keys(a).reduce((d, k) => d + Math.abs(a[k].y - b[k].y) + Math.abs(a[k].height - b[k].height), 0); }).toBeLessThan(0.5);
     const B = await boxes(), jp = B["#joinPanel"], pk = B["#pickPanel"], t = B["#joinPanel .join-t"], ci0 = B["#codeBoxes"], jb0 = B["#joinBtn"];
-    expect(jp.y).toBeLessThan(pk.y);
+    expect(jp.y).toBeGreaterThan(pk.y);   // the course list comes first, the friend code sits in the compact social block under it
     expect(jp.height).toBeLessThan(72);   // one row
     expect(Math.abs(t.y + t.height / 2 - (ci0.y + ci0.height / 2))).toBeLessThan(6);
     expect(Math.abs(jb0.y - ci0.y)).toBeLessThan(6);
