@@ -61,7 +61,7 @@ const TQ=${J(TQ)};
 const FACTS=${J(FACTS)};
 // mock exams: m = index in Q, t = index in TQ; the exam screen offers them next to the random exam
 const EXAMS=${J(EXAMS)};
-return {id:"acct3",group:"esade",title:"Accounting test 3",kw:"accounting compta financial analysis financial statement analysis ratios liquidity solvency debt profitability ROA ROE DuPont market EPS P/E mock exam esade quiz compta 3",subject:"Financial statement analysis: liquidity, long-term debt, profitability and market ratios, with 20 mock exams",lang:"en",sess:SESS,tags:TAGS,unit:["topic","topics","a topic"],balance:true,Q,TQ,facts:FACTS,noExpand:true,exams:EXAMS,examRule:{right:2,wrong:-0.5,max:10}};
+return {id:"acct3",group:"esade",title:"Accounting · Financial analysis",kw:"accounting compta financial analysis financial statement analysis ratios liquidity solvency debt profitability ROA ROE DuPont market EPS P/E mock exam esade quiz compta 3",subject:"Financial statement analysis: liquidity, long-term debt, profitability and market ratios, with 20 mock exams",lang:"en",sess:SESS,tags:TAGS,unit:["topic","topics","a topic"],balance:true,Q,TQ,facts:FACTS,noExpand:true,exams:EXAMS,examRule:{right:2,wrong:-0.5,max:10}};
 })();
 `);
   const sheet={lang:"en",file:"study-sheet-financial-analysis",tag:"Study sheet · Financial analysis",title:"Financial statement<br>analysis",

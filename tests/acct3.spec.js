@@ -6,7 +6,7 @@ test.describe("Accounting test 3", () => {
   test("is an ESADE quiz with a study sheet, flashcards, a quiz mode and 20 mock exams", async ({ page }) => {
     await openSite(page);
     await openQuiz(page, "acct3");
-    await expect(page.locator("#bankTitle")).toHaveText("Accounting test 3");
+    await expect(page.locator("#bankTitle")).toHaveText("Accounting · Financial analysis");
     await expect(page.locator("#sheetCard")).toBeVisible();
     await expect(page.locator("#cardsJump")).toBeVisible();
     await expect(page.locator("#playTab")).toBeVisible();

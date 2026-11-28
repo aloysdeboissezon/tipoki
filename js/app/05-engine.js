@@ -28,6 +28,7 @@ function renderMissBtn(){const n=missLive().length;$("missPanel").hidden=!n;$("m
   $("missTitle").textContent=n===1?tl("1 missed question"):tl("{n} missed questions",{n});
   $("missBtn").textContent=n>MISS_RUN?tl("Replay {n}",{n:MISS_RUN}):tl(n===1?"Replay it":"Replay them")}
 function writeAnswer(qi,entry){trackMiss(qi,isRight(entry,qi));
+  if(!(P[me]&&P[me].ans&&P[me].ans[qi])&&typeof addDaily==="function")addDaily(1);   // daily goal counts each answer as it is given, not only when the round ends
   P[me]={...(P[me]||{nick:myNick(),country:myCountry(),joined:Date.now()}),ans:{...((P[me]||{}).ans||{}),[qi]:entry}};onPlayers();
   if(mode==="solo"){saveSolo();return}
   const ans=P[me].ans,c=code;

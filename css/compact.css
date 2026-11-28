@@ -404,3 +404,7 @@ html.space-esade #esadeBtn{display:none!important}
 
 /* hero slogan: the goal word ("master.") stands out in the brand yellow */
 .hero h1.slogan span:last-child{color:#FFD43B}
+
+/* the pinned action bar must never cover the "X questions · Y cards" line of the last chapter tiles */
+.showcase{padding-bottom:20px}
+.sctile{scroll-margin-bottom:110px}

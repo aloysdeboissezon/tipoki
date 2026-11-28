@@ -159,6 +159,11 @@ function renderReveal(){
     if(mode==="multi")b.appendChild(el("span","cnt",tl(counts[k]===1?"{n} player":"{n} players",{n:counts[k]})));
     box.appendChild(b)});
   $("rExplBox").hidden=!q.e;TipokiWhy.fill(q,$("rExplBox"),$("rExpl"),$("rExplMore"));
+  {const eb=$("rExplBox"),h=eb.querySelector(".expl-h");   // after a right answer the explanation is there too, folded: one tap opens it (after a miss it stays open)
+    if(!h.dataset.fold){h.dataset.fold="1";h.setAttribute("role","button");h.tabIndex=0;
+      const tg=()=>{eb.classList.toggle("collapsed");h.setAttribute("aria-expanded",String(!eb.classList.contains("collapsed")))};
+      h.addEventListener("click",tg);h.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tg()}})}
+    eb.classList.toggle("collapsed",!!ok&&!!q.e);h.setAttribute("aria-expanded",String(!eb.classList.contains("collapsed")))}
   const wn=$("rWhyNot"),mine=a&&!ok?(typed?a.txt:a.c!=null?q.o[item.o[a.c]]:""):"",why=mine?TipokiWhy.whyNot(BANK&&(BANK.qlang?BANK.facts:(BANK.factsEn||BANK.facts)),mine):"";
   wn.hidden=!why;wn.textContent=why?tl("Your answer: ")+why:"";
   {const all=totals(G.qi),prev=mode==="multi"&&G.qi>0?totals(G.qi-1).map(r=>r.id):null;
