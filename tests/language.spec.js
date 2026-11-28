@@ -22,7 +22,7 @@ test.describe("Spanish interface", () => {
     await page.setViewportSize({ width: 1200, height: 800 });
     await openSite(page);
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
-    await page.evaluate(() => document.getElementById("langBtn").click());
+    await page.locator("#langBtn").click();
     await page.locator("#langMenu .lang-opt", { hasText: "Español" }).click();
     await expect(page.locator("html")).toHaveAttribute("lang", "es");
     expect(await page.evaluate(() => localStorage.getItem("tpk-lang"))).toBe("es");
@@ -59,7 +59,7 @@ test.describe("Korean interface", () => {
   test("the language menu offers 한국어, remembers it, and the quiz keeps its language", async ({ page }) => {
     await page.setViewportSize({ width: 1200, height: 800 });
     await openSite(page);
-    await page.evaluate(() => document.getElementById("langBtn").click());
+    await page.locator("#langBtn").click();
     await page.locator("#langMenu .lang-opt", { hasText: "한국어" }).click();
     await expect(page.locator("html")).toHaveAttribute("lang", "ko");
     expect(await page.evaluate(() => localStorage.getItem("tpk-lang"))).toBe("ko");

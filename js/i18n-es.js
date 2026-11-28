@@ -631,8 +631,6 @@ var ES={
 "Reconnecting…":"Reconectando…",
 "The host left the game, you are now running it":"El anfitrión ha salido de la partida, ahora la diriges tú",
 "Report this question":"Avisar de un problema en esta pregunta",
-"My weak points":"Mis puntos débiles",
-"Confetti":"Confeti",
 "Skip to content":"Saltar al contenido",
 "Weak points by chapter":"Puntos débiles por capítulo",
 "{n} missed":"{n} fallada(s)",

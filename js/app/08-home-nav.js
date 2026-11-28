@@ -1,12 +1,3 @@
-// one colour and one icon per SUBJECT (all sociology the same, all accounting the same...): soc, acc, stat, oth
-const SUBJ={socio:"soc",populism:"soc",justice:"soc",resistance:"soc",compta2:"acc",acct3:"acc",regression:"stat"};
-function subjOf(id){return SUBJ[id]||"oth"}
-const SUBJ_ICO={
-  soc:'<path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 19c0-3 2.7-5 6-5s6 2 6 5M17 11a2.5 2.5 0 1 0 0-5M21 18c0-2.2-1.6-3.8-4-4.3"/>',
-  acc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2M16 16h0"/>',
-  stat:'<path d="M4 20V4M4 20h16M8 16l4-5 3 3 5-7"/>',
-  oth:'<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h10"/>'};
-function subjIcon(k){return SUBJ_ICO[k]?'<svg class="qsvg subj-ico" viewBox="0 0 24 24" aria-hidden="true">'+SUBJ_ICO[k]+'</svg>':""}
 // ---------- quiz maker ----------
 // AI generation needs the ANTHROPIC_API_KEY secret on Supabase; until then quizzes are added by hand and the upload form is hidden
 const MAKER_ON=false;
@@ -61,13 +52,13 @@ function renderQuizGrid(all){
   const heart=q=>{const h=el("span","qfav");h.setAttribute("aria-hidden","true");const on=favs.includes(q.id);h.setAttribute("aria-pressed",on?"true":"false");   /* pointer shortcut only: the keyboard and screen-reader way is the "Add to favorites" button of the course screen */
     h.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.8 4.2 13.4A5 5 0 0 1 11 6.2l1 1 1-1a5 5 0 0 1 6.8 7.2z"/></svg>';
     const go=e=>{e.stopPropagation();e.preventDefault();favToggle(q.id);renderQuizGrid(lastQuizList)};h.onclick=go;return h};
-  list.forEach(q=>{const c=el("button","qcard");c.type="button";c.dataset.hay=quizHay(q);c.dataset.id=q.id;c.dataset.subj=subjOf(q.id);
-    const ico=el("span","qico");ico.innerHTML=subjIcon(subjOf(q.id))||quizIcon(q);
+  list.forEach(q=>{const c=el("button","qcard");c.type="button";c.dataset.hay=quizHay(q);c.dataset.id=q.id;
+    const ico=el("span","qico");ico.innerHTML=quizIcon(q);
     const t=el("span","qtxt");t.append(el("b",null,q.title));if(q.subject)t.append(el("small",null,q.subject));const qb=el("span","qbest");qb.hidden=true;t.append(qb);
-    c.append(ico,t,el("span","qgo","›"),heart(q));c.onclick=()=>openQuiz(q.id,c);box.appendChild(c)});
+    c.append(ico,t,el("span","qgo","›"),heart(q));if(isEsade(q)){const eb=el("img","qesade");eb.src="/img/esade.png";eb.alt="ESADE";eb.width=eb.height=24;eb.decoding="async";c.append(eb)}c.onclick=()=>openQuiz(q.id,c);box.appendChild(c)});
   const L=$("qList");L.textContent="";
-  list.forEach((q,i)=>{const b=el("button","qchip");b.type="button";b.dataset.hay=quizHay(q);b.dataset.id=q.id;b.dataset.i=i%8;b.dataset.subj=subjOf(q.id);
-    const li=el("span","qchip-l");li.innerHTML=subjIcon(subjOf(q.id))||quizIcon(q);b.append(li,el("b",null,q.title),heart(q),el("span","qgo","›"));b.onclick=()=>openQuiz(q.id,b);L.appendChild(b)});
+  list.forEach((q,i)=>{const b=el("button","qchip");b.type="button";b.dataset.hay=quizHay(q);b.dataset.id=q.id;b.dataset.i=i%8;
+    const li=el("span","qchip-l");li.innerHTML=quizIcon(q);b.append(li,el("b",null,q.title),heart(q),el("span","qgo","›"));b.onclick=()=>openQuiz(q.id,b);L.appendChild(b)});
   $("qAllT").textContent=tl(favOn&&eo?"ESADE favorites ({n})":favOn?"Favorites ({n})":eo?"ESADE quizzes ({n})":"All quizzes ({n})",{n:list.length});
   filterQuizzes();renderProgressUI();carouselUpdate();
 }
@@ -241,12 +232,6 @@ if(sb){setMultiNote(true)}else setMultiNote(false);
   if(sb&&lsGet("socio-nick"))joinGame(c);
   else{$("nick").focus();showErr("joinErr",tl("Enter your first name, then tap Join."));$("joinErr").style.color="var(--hl)"}})();
 
-// "My weak points" on the home page: the courses where missed questions are waiting, most first
-function renderWeakHome(){const box=$("weakHome"),list=$("weakHomeList");if(!box||!list)return;
-  const rows=[];try{Object.keys(localStorage).forEach(k=>{const m=k==="socio-miss"?"socio":(k.match(/^tpk-miss-(.+)$/)||[])[1];if(!m)return;
-    const n=(JSON.parse(localStorage.getItem(k)||"[]")||[]).length,q=(window.quizList?quizList():[]).find(x=>x.id===m);if(n&&q&&(!spaceEsade||isEsade(q)))rows.push([q,n])})}catch(e){}
-  rows.sort((a,b)=>b[1]-a[1]);list.textContent="";box.hidden=!rows.length;
-  rows.slice(0,6).forEach(([q,n])=>{const b=el("button","chip",q.title+" · "+tl(n===1?"{n} missed":"{n} missed",{n}));b.type="button";b.onclick=()=>openQuiz(q.id,b);list.appendChild(b)})}
 // favorite button of the course screen (the card hearts are pointer-only so a card holds a single control)
 function renderBankFav(){const b=$("bankFav");if(!b||!BANK)return;const on=favGet().includes(BANK.id);b.setAttribute("aria-pressed",on);b.textContent=tl(on?"Remove from favorites":"Add to favorites")}
 document.addEventListener("click",e=>{if(e.target.id==="bankFav"&&BANK){favToggle(BANK.id);renderBankFav()}});

@@ -238,7 +238,7 @@ const FLAME='<svg class="flame" viewBox="0 0 24 24" aria-hidden="true"><path d="
 function renderStreak(box,txt){const st=streakInfo();box.hidden=!st.n;if(!st.n)return st;
   box.innerHTML=FLAME+"<b></b><span></span>";box.children[1].textContent=tl(st.n===1?"1-day streak":"{n}-day streak",{n:st.n});box.children[2].textContent=txt(st);return st}
 function renderProgressUI(){
-  renderGoal();if(typeof renderWeakHome==="function")renderWeakHome();
+  renderGoal();
   renderStreak($("homeStreak"),st=>st.today?tl("Done for today"):tl("Play today to keep it"));
   const best=statsLoad().best;
   $("quizGrid").querySelectorAll(".qcard").forEach(c=>{const b=best[c.dataset.id],x=c.querySelector(".qbest");

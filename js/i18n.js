@@ -652,8 +652,6 @@ var FR={
 "Reconnecting…":"Reconnexion…",
 "The host left the game, you are now running it":"L'hôte a quitté la partie, c'est toi qui la diriges maintenant",
 "Report this question":"Signaler cette question",
-"My weak points":"Mes points faibles",
-"Confetti":"Confettis",
 "Skip to content":"Aller au contenu",
 "Weak points by chapter":"Points faibles par chapitre",
 "{n} missed":"{n} ratée(s)",

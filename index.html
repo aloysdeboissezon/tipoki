@@ -49,7 +49,6 @@
 <link rel="stylesheet" href="css/flag.css?v=20261105b">
 <link rel="stylesheet" href="css/country.css?v=20261113a">
 <link rel="stylesheet" href="css/reactions.css?v=20261105b">
-<link rel="stylesheet" href="css/calm.css?v=20261128a">
 <!-- Vercel Web Analytics (page views, visitors) -->
 <script defer src="/_vercel/insights/script.js"></script>
 
@@ -73,12 +72,12 @@
         <div class="goal-bar" aria-hidden="true"><div class="goal-fill" id="goalFill"></div></div>
         <span class="goal-hint" id="goalHint"></span>
       </div>
+      <button type="button" class="leaguechip" id="leagueChip" hidden></button>
     </div>
     <div id="resumeHome"><div class="panel resume" id="resumeCard" hidden>
       <div class="rs-main"><h2>Pick up where you left off</h2><div class="rs-title" id="resumeTitle"></div><div class="rs-sub" id="resumeSub"></div></div>
       <div class="row"><button type="button" class="btn ghost" id="resumeDrop">Discard</button><button type="button" class="btn" id="resumeGo">Resume</button></div>
     </div></div>
-    <div class="panel weakhome" id="weakHome" hidden><h2>My weak points</h2><div id="weakHomeList"></div></div>
     <div class="panel" id="pickPanel">
       <div class="steph"><span class="stepn">1</span><h2>What do you want to study?</h2><button type="button" class="fav-btn" id="favBtn" aria-pressed="false" title="Show only my favorite quizzes" aria-label="Favorite quizzes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.8 4.2 13.4A5 5 0 0 1 11 6.2l1 1 1-1a5 5 0 0 1 6.8 7.2z"/></svg></button><button type="button" class="esade-btn" id="esadeBtn" aria-pressed="false" title="Show only the ESADE quizzes" aria-label="ESADE quizzes"><img class="esade-logo" src="/img/esade.png" width="28" height="28" alt="ESADE" decoding="async"></button></div>
       <div class="qsearch" role="search">
@@ -98,12 +97,9 @@
         <span class="tour-cap">Tutorial</span>
       </button>
     </div>
-    <div id="homeSocial">
-      <button type="button" class="leaguechip" id="leagueChip" hidden></button>
     <div class="panel" id="joinPanel">
       <div class="joinrow"><label class="join-t" id="codeLbl" for="cb0">Friend's code?</label><div class="codebox" id="codeBoxes" role="group" aria-labelledby="codeLbl"><input type="text" id="cb0" maxlength="1" inputmode="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-label="1"><input type="text" id="cb1" maxlength="1" inputmode="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-label="2"><input type="text" id="cb2" maxlength="1" inputmode="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-label="3"><input type="text" id="cb3" maxlength="1" inputmode="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-label="4"></div><button class="btn dark" id="joinBtn">Join</button></div>
       <p class="err" id="joinErr" hidden></p>
-    </div>
     </div>
 
     <div id="meHome">
