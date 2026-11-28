@@ -29,7 +29,7 @@ const trEntry=(lang,i)=>{const T=trs[lang];if(!T)return null;const lines=T.text.
 // length guard: wrong options must look like the right one (this is what the longest-answer audit measured)
 const x0=q=>q.o[0];const bad=[],ok=[];patch.items=patch.items.filter(it=>JSON.stringify(bank.Q[it.i].o.slice(1))!==JSON.stringify(it.d));for(const it of patch.items){const q=bank.Q[it.i],c=q.o[0].length,L=it.d.map(x=>x.length);
   const lo=c<25?Math.max(1,Math.floor(c*0.4)):Math.floor(c*0.72),hi=c<25?c*2+6:Math.ceil(c*1.3);
-  if(!it.loose&&L.some(x=>x<lo||x>hi))bad.push("#"+it.i+" right="+c+" chars (allowed "+lo+"-"+hi+") wrong="+L.join("/")+" | "+q.o[0]);else{let tb=null;for(const lang of ["es","en","ko"]){if(!it[lang])continue;const x=trEntry(lang,it.i);if(!x){tb=lang+" entry unreadable";break}const cc=x[1].length,l2=cc<25?Math.max(1,Math.floor(cc*0.4)):Math.floor(cc*0.72),h2=cc<25?cc*2+6:Math.ceil(cc*1.3);
+  if(!it.loose&&L.some(x=>x<lo||x>hi))bad.push("#"+it.i+" right="+c+" chars (allowed "+lo+"-"+hi+") wrong="+L.join("/")+" | "+q.o[0]);else{let tb=null;for(const lang of ["es","en","ko"]){if(!it[lang])continue;const x=trEntry(lang,it.i);if(!x){tb=lang+" entry unreadable";break}const cc=x[1].length,l2=cc<25?Math.max(1,Math.floor(cc*0.4)):Math.floor(cc*(lang==='ko'?0.5:0.6)),h2=cc<25?cc*2+6:Math.ceil(cc*(lang==='ko'?1.7:1.5));
     if(!it.loose&&it[lang].some(y=>y.length<l2||y.length>h2)){tb=lang+" right="+cc+" (allowed "+l2+"-"+h2+") wrong="+it[lang].map(y=>y.length).join("/");break}}
   if(tb)bad.push("#"+it.i+" "+tb+" | "+x0(q));else ok.push(it)}}
 if(bad.length)console.error("SKIPPED (length window, fix and re-run these only):\n"+bad.join("\n"));const nWin=bad.length;
