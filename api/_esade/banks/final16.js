@@ -52,6 +52,40 @@ vf(2,"Chenoweth's 3.5 % rule is tied to civil resistance.",true,"Chenoweth.",1);
 ty(2,"Which author wrote about civil resistance and the 3.5 % rule?",["Chenoweth","Erica Chenoweth"],"Chenoweth.",null,1);
 ty(2,"Which sociologist coined “cognitive liberation”?",["McAdam","Doug McAdam"],"Doug McAdam.",null,2);
 
+// extra
+m(1,"Esping-Andersen","A regime where benefits are tied to occupation and status and the family is central is…","Conservative-corporatist",["Social-democratic","Liberal","Residual"],"Germany and France.",2);
+m(1,"Esping-Andersen","Which regime is means-tested, stigmatising and highly commodified?","Liberal (USA)",["Social-democratic (Sweden)","Conservative-corporatist (Germany)","Familialist (Spain)"],"Esping-Andersen, 1990.",2);
+m(1,"Esping-Andersen","What criterion do the three worlds use?","Decommodification",["Tax rate alone","Democracy index","Union density"],"Degree to which welfare is free from the market.",1);
+m(1,"Marshall","Marshall's order of citizenship rights in England is…","Civil (18th), political (19th), social (20th century)",["Social, civil, political","Political, social, civil","Civil, social, political"],"T. H. Marshall (1973).",2);
+m(1,"Marshall","One criticism of Marshall is that…","He studied one case and focused on the nation-state",["He ignored social rights","He denied the NHS","He wrote only about the USA"],"Giddens & Sutton.",3);
+m(1,"Giddens","For functionalists, the welfare state…","Integrates industrial society",["Reproduces a healthy workforce for capital","Is a tool of Nazi regimes","Is a market failure"],"Marxists: reproduces labor for capitalism.",3);
+m(1,"UK austerity","Which measures belong to UK austerity since 2010?","Universal Credit, benefit cap, bedroom tax",["NHS creation and universal pensions","Decommodification of housing","Citizens' assemblies"],"“Work should pay”.",2);
+m(1,"UK austerity","How was the UK benefit cap set in the reading?","£26,000",["£2,600","£60,000","£12,000"],"Giddens & Sutton.",3);
+m(1,"Hemerijck","Which author listed five pressures on welfare states (exogenous, endogenous, historical, supranational, political)?","Hemerijck",["Lister","Pierson","Ferrera"],"Ferrera: semi-sovereign; Pierson: inertia.",3);
+m(1,"Lister","“An age of responsibility” comes from…","Lister",["Pierson","Rawls","Keynes"],"Welfare remodelling.",3);
+m(1,"Desmond","Desmond's Forced Out is about…","Evictions of the poor in Milwaukee under a liberal regime",["Gated communities in Spain","The NHS in London","Algorithmic welfare in Estonia"],"Arleen, mother of two.",3);
+m(1,"WeWork","What does WeWork's fall show, per Rudra?","Workers want job security, not wellness webinars or ping-pong",["Workers want more office utopias","Cooperatives always fail","Remote work is illegal"],"New Statesman 2023.",3);
+m(1,"Rawls","Fair principles of justice are those chosen…","Without knowing one's future social position",["Knowing exactly one's future position","By market prices","By a majority referendum"],"Veil of ignorance (1971).",1);
+m(1,"Case","A 2010-style reform gives families a benefit cap and a bedroom tax while the State shifts risk to individuals. Which concept?","Austerity and “age of responsibility”",["Decommodification","Corporatism","Digital divide"],"Mini-case.",2);
+vf(1,"According to Esping-Andersen, decommodification is highest in liberal regimes such as the USA.",false,"It is highest in social-democratic regimes (Sweden).",1);
+vf(1,"For Marxists, welfare reproduces a healthy and educated workforce for capitalism.",true,"Conflict theory.",2);
+m(2,"Chenoweth","According to Chenoweth, non-violent campaigns tend to succeed when…","Mass participation causes defections within the regime's pillars of support",["They are morally superior","Violence is added at the end","They avoid disruption"],"Success depends on political power, not morality.",1);
+m(2,"Chenoweth","Chenoweth's four success factors are…","Mass diverse participation, loyalty shifts, tactical variety, resilience",["Money, leaders, media, arms","Ideology, slogans, hashtags, funding","Elections, courts, parties, press"],"Chapter 2.",2);
+m(2,"Chenoweth","Success rates under repression (1900-2019) were about…","45% for non-violent and 22% for violent campaigns",["22% non-violent and 45% violent","Equal at 30%","10% and 5%"],"Non-violent campaigns also last about 16 months.",3);
+m(2,"Chenoweth","Is the 3.5% rule a fixed law?","No, it is a tendency: reaching it does not guarantee success",["Yes, any movement reaching it wins","Yes, only in democracies","Yes, only online"],"Mock exam trap.",1);
+m(2,"Chenoweth","Otpor's approach was about…","95% preparation, 5% action",["50% preparation, 50% action","5% preparation, 95% action","All action, no planning"],"Serbia 2000.",3);
+m(2,"Chenoweth","Which trigger illustrates unpredictable sparks?","Bouazizi in Tunisia and the WhatsApp tax",["Sykes-Picot","The Berlin Conference","The Fagor closure"],"Cognitive liberation.",2);
+m(2,"Chenoweth","What predicts uprisings in Chenoweth's reading?","Political offenses and human rights violations, not poverty",["Poverty alone","Social media use","GDP growth"],"Chenoweth.",3);
+m(2,"Gladwell","Gladwell argues the Greensboro sit-ins succeeded because of…","Strong ties and hierarchical organisation",["Weak ties on social media","Clicktivism","Private politics"],"Gladwell vs Shirky.",1);
+m(2,"Tufekci","Tufekci warns that social media amplify the temptation to…","Put tactics before strategy",["Put strategy before tactics","Avoid protests","Rely only on elites"],"Digital fragility.",2);
+m(2,"Case","A viral hashtag gathers 2 million signatures, then fades: no leaders, no demands, no organisation. Which diagnosis?","Clicktivism and tactics before strategy (Tufekci)",["Pillars of support defections","Connective action success","Cognitive liberation only"],"Mock-exam mini-case.",2);
+m(2,"Case","The Greenpeace campaign against Nestlé's KitKat in 2010 is an example of…","Private politics",["Hacktivism","A reactionary movement","A self-help movement"],"Targeting firms for palm oil.",2);
+m(2,"McAdam","Cognitive liberation is…","The collective realisation that a situation is unjust and can be changed",["Use of AI to free workers","A postcolonial theory of hybridity","Removing censorship on social media"],"McAdam.",1);
+vf(2,"The 3.5% rule means any movement reaching 3.5% always wins.",false,"It is a tendency, not a law.",1);
+vf(2,"Hacktivism and clicktivism are the same.",false,"Hacktivism: Anonymous; clicktivism: low-effort online actions.",3);
+
+// xmark
+
 F(1,"Citizenship theory","T. H. Marshall: civil, political and social rights (NHS)");
 F(1,"Three worlds of welfare capitalism","Esping-Andersen (1990): social-democratic, conservative-corporatist, liberal");
 F(1,"Decommodification","Esping-Andersen: high in Sweden, low in the USA");

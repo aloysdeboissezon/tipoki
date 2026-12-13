@@ -63,6 +63,37 @@ ty(2,"Which author wrote about populism as moralized antipluralism?",["Müller",
 ty(2,"Which company harvested 50 million profiles for micro-targeting?",["Cambridge Analytica"],"Cambridge Analytica.",null,1);
 ty(2,"Which author is linked to the elephant chart?",["Milanovic","Branko Milanovic"],"Milanovic.",null,2);
 
+// extra
+m(1,"Dryzek","According to Dryzek et al. (2019), the crisis of democracy is mainly…","A crisis of communication that deliberative mini-publics can help repair",["A crisis of individual rationality: citizens cannot reason","A crisis caused only by proportional representation","A crisis solved by more referendums"],"Not individual reasoning.",1);
+m(1,"Dryzek","Polls are called “monological” because they…","Study isolated individual reasoning, not deliberation among people",["Measure only elite opinion","Are always manipulated by parties","Are published in a single language"],"They feed the epistocracy argument.",3);
+m(1,"Dryzek","Which is an example of a mandatory deliberative poll before constitutional amendment?","Mongolia",["Sweden","Colombia","Slovakia"],"Dryzek et al.; also gram sabhas, Europolis.",3);
+m(1,"Dryzek","Which experiment shows classical deliberative standards are not utopian, with multilingual quality deliberation?","Europolis",["Participedia","Stuttgart 21","#Ichbinhier"],"Europolis.",3);
+m(1,"Dryzek","What does the Oregon Citizens' Initiative Review do?","A random citizen panel deliberates on a ballot measure and publishes pros and cons",["Elected experts draft the law","Parties debate on television","Citizens vote online on every bill"],"Deliberative system.",2);
+m(1,"Dryzek","Which warning do Dryzek et al. give about deliberation?","It can become “symbolic cover for business as usual” or be captured by lobbies",["It always polarises groups further","It works only in small countries","It replaces elections entirely"],"Deliberative democratization will not just happen.",3);
+m(1,"Case","A city selects 60 residents by lottery, stratified by age, income and area, who hear experts and deliberate for weekends. Which concept?","Sortition and a deliberative mini-public",["A referendum","Epistocracy","Participation-washing by definition"],"Mock-exam mini-case; contrast with voting.",2);
+m(1,"Case","In that case, what is one risk of the lottery assembly?","Participation-washing: the council ignores the result",["Plutocracy through campaign donations","Tyranny of the majority at the polls","Producerism"],"Opponents: “the council will ignore the result anyway”.",2);
+m(1,"Landemore","Landemore (2023) argues AI can…","Make democracy more inclusive and deliberative (pol.is, LLMs)",["Replace citizens' assemblies entirely","Only increase algocracy","Make voting unnecessary"],"AI-augmented deliberation.",2);
+m(1,"Madison","James Madison's main concern about direct democracy was…","The tyranny of the majority",["Plutocracy","Epistocracy","Algocracy"],"Representation and checks as safeguards.",1);
+m(1,"Landemore","Landemore's “enclosure of power” refers to…","Power inaccessible to ordinary citizens: guarded parliaments, unreadable laws",["Privatisation of common land in England","Proportional representation","AI concentrated in a few firms"],"Open Democracy.",1);
+vf(1,"Direct democracy in Athens relied on the Ekklesia, Boule and Kleroterion.",true,"Athenian institutions.",1);
+m(2,"Müller","For Müller, the necessary condition to be a populist is…","Being antipluralist: claiming only they represent the real people",["Criticising elites","Using social media to reach voters","Proposing redistributive economic policies"],"Anti-elitism is necessary but not sufficient.",1);
+m(2,"Müller","Which are antipluralist but not populist, per Müller?","Leninists and religious fundamentalists",["Farage and Trump","Wallace and Berlusconi","Jobbik and the birthers"],"They have no morally pure people.",3);
+m(2,"Müller","Populism arises with representative democracy. Müller calls it its…","Shadow",["Cure","Mirror","Ancestor"],"Nostalgia for holism (Rosenblum).",1);
+m(2,"Müller","Which are Müller's three senses of “the people”?","The whole, the ordinary people, the cultural nation",["Workers, owners and the State","Elites, masses and experts","Citizens, residents and migrants"],"Defending the excluded is not populism.",3);
+m(2,"Müller","Jobbik's “politician crime” and “gypsy crime” illustrates…","Producerism",["Pars pro toto","Illusory truth","Cultural cognition"],"Müller.",3);
+m(2,"Mudde","Mudde & Rovira Kaltwasser (2017) argue populism…","Can have both positive and negative effects on democracy",["Always destroys democracy","Always improves representation","Is only an economic phenomenon"],"Ambivalent effects.",2);
+m(2,"Milanovic","The elephant chart is used to show that…","Lower-middle classes of rich countries were relative losers of globalisation",["Global inequality has disappeared","Only the richest 1% lost","Populism is purely cultural"],"Breeding ground for populism.",2);
+m(2,"Oreskes","Merchants of Doubt describes…","Manufacturing scientific doubt (tobacco, climate) to delay regulation",["Scientists selling data to Cambridge Analytica","The illusory truth effect","Populist framing on immigration"],"Seitz, Singer.",2);
+m(2,"Kahneman","Repeating a falsehood until it feels familiar and true is Kahneman's…","Illusory truth effect",["Backfire effect","Framing effect","Confirmation bias"],"Repetition.",1);
+m(2,"Cambridge Analytica","How did Cambridge Analytica obtain the data of 50 million users?","Through a quiz app (Aleksandr Kogan) on Facebook",["By hacking Facebook servers","By buying government records","Through a Google survey"],"Granville, NYT 2018; Mercer, Bannon.",3);
+m(2,"Lobbying","According to Corporate Europe Observatory, industry share of AI meetings at the European Commission was…","86%",["26%","46%","6%"],"At the European Parliament: 66%.",3);
+m(2,"Altman","Altman (2026) contrasts…","Automated plebiscites and augmented deliberation",["Hard and soft power","Core and periphery","Sortition and epistocracy"],"Slovakia deepfake 2023, India 2024.",3);
+m(2,"Case","A poster says “WE ARE THE REAL PEOPLE… Stop Brussels' globalist elites.” Which concept and author?","Populism as moralized antipluralism (Müller)",["Cultural cognition (Dryzek)","Open democracy (Landemore)","Elephant chart (Milanovic) only"],"Mock-exam document analysis.",2);
+vf(2,"For Müller, populism is simply a synonym of anti-elitism.",false,"Antipluralism is the core claim.",1);
+vf(2,"Mudde & Rovira Kaltwasser argue populism can have both positive and negative effects.",true,"Ambivalent effects (2017).",1);
+
+// xmark
+
 F(1,"Open democracy","Hélène Landemore (2020): assemblies drawn by lot (Thingvellir, Ireland)");
 F(1,"Enclosure of power","Landemore: guarded parliaments, unreadable legislation");
 F(1,"Crisis of communication","Dryzek: the crisis is one of communication, not individual reason");

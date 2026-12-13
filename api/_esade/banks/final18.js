@@ -50,6 +50,36 @@ vf(2,"The Digital Omnibus was issued by the WEF.",false,"European Commission.",2
 ty(2,"Which author wrote The Tragedy of the Commons?",["Hardin","Garrett Hardin"],"Hardin.",null,1);
 ty(2,"Which regulation is an example of risk-based regulation of AI?",["AI Act","EU AI Act"],"EU AI Act.",null,1);
 
+// extra
+m(1,"Wallerstein","A country mainly exporting raw materials like cobalt is in the…","Periphery",["Core","Semi-periphery","Anthropocene"],"World-systems theory.",1);
+m(1,"Mbembe","Mbembe's “fourth freedom” is the freedom of…","Movement of people",["Capital","Goods","Services"],"Capital, goods and services already circulate.",1);
+m(1,"Mbembe","What does Mbembe propose?","A right of abode, as in the Ghana constitution",["A global wealth tax","Stronger border biometrics","A UN army"],"Turn Africa into a vast space of circulation.",2);
+m(1,"Mbembe","Precolonial Africa, for Mbembe, was marked by…","Porous borders and mobility as a driver of change",["Rigid borders and closed states","A single empire","Absence of trade"],"Mobility more than class struggle.",2);
+m(1,"Mbembe","Black history, for Mbembe, is a history of…","Confinement (plantations, Black Codes, Bantustans, prisons)",["Free circulation","Peaceful borders","Colonial welfare"],"Partition made Africa a carceral space.",3);
+m(1,"Kotef","Hagar Kotef's concept is…","Managed mobility: movement is both freedom and threat",["Open borders","Brain drain","Cloud rent"],"Liberal State as enemy of the always-moving.",3);
+m(1,"Weber","The modern State, for Weber (1919), holds…","The monopoly of legitimate physical force in a territory",["The monopoly of economic production","All religious authority","Control of the world system"],"Weber.",1);
+m(1,"Chakrabarty","Chakrabarty (2009) argues that in the Anthropocene…","Humans became a geological force, so we must think species history",["Human and natural history must be separate","Climate change concerns only scientists","Globalisation solved ecology"],"The Climate of History.",2);
+m(1,"Patagonia","Chouinard's 2022 move at Patagonia is an example of…","A purpose company: “Earth is our only shareholder”",["An ESOP bought by workers","A platform cooperative","A command economy"],"Patagonia.",2);
+m(1,"Buen Vivir","Buen Vivir is illustrated by…","Mayan weavers in Chiapas",["Digital nomads in Barcelona","Uber drivers","Mondragon engineers"],"Albarrán González & Campbell.",2);
+m(1,"Labels","Calling a Western professional an “expat” and others “migrants” shows…","That labels matter",["That migration is always economic","That borders are natural","That brain drain is impossible"],"Focus Roger.",2);
+m(1,"Case","Digital nomads move to 22@ in Barcelona and rents rise. Which concept?","Gentrification",["Brain gain without cost","Decoloniality","Digital welfare"],"Focus Roger.",2);
+vf(1,"Mbembe argues free movement should be at the heart of Africa's future.",true,"Fourth freedom.",1);
+vf(1,"For Wallerstein, the semi-periphery has no role in the world-system.",false,"It is the intermediate zone between core and periphery.",2);
+m(2,"GJR","The Global Justice Report proposes to reform IMF voting towards…","One person, one vote (votes proportional to population)",["Votes proportional to GDP","A G7 veto","Private credit agencies"],"Global plutocracy to global democracy.",1);
+m(2,"GJR","In the IMF today, Europe and North America have about how many times their demographic weight?","Four times",["Half","Equal","Ten times"],"GJR.",3);
+m(2,"GJR","How much of GDP would the Global Justice Fund receive each year in 2026-2060?","10.3%",["1.03%","0.3%","30%"],"Financed mostly by the rich.",3);
+m(2,"GJR","Which temperature outcome compares with current policies?","1.8°C with the plan versus more than 4°C",["4°C with the plan versus 1.8°C","1.5°C versus 2°C","3°C versus 3°C"],"GJR.",3);
+m(2,"GJR","The GJR on sufficiency says…","Targeted sufficiency beats uniform degrowth",["Degrowth is useless","Work hours should rise","Sufficiency is impossible"],"1.8°C vs 1.9°C.",3);
+m(2,"GJR","The GJR says what stands in the way is…","Political choice, not technical impossibility",["Technical impossibility","Lack of money","Lack of scientists"],"Quote.",2);
+m(2,"Hardin","In Hardin's tragedy of the commons, freedom in a commons…","Brings ruin to all unless “mutual coercion mutually agreed upon”",["Always leads to wealth","Needs no rules","Works best with no State"],"Hardin 1968.",1);
+m(2,"Digital Omnibus","The Digital Omnibus (Nov 2025) is…","A package simplifying/softening EU digital rules for competitiveness",["A global wealth tax","A UN climate refugee treaty","A cooperative platform"],"After the Draghi report.",2);
+m(2,"AI governance","Which actor types appear in Focus Natalia's global AI governance map?","Six types, such as EU AI Act, ISO 42001, AlgorithmWatch",["Only States","Only firms","Only the UN"],"Risk-based regulation.",3);
+m(2,"Case","Starlink decides who can access internet in a war zone. Which concept?","Non-state actors filling governance vacuums",["Protectionism","Sufficiency","Double majority"],"Also Meta, FSC, MSF.",2);
+vf(2,"Hardin's tragedy of the commons argues freedom in a commons can bring ruin to all.",true,"Solution: mutual coercion mutually agreed upon.",1);
+vf(2,"The consensus rule is the GJR's preferred voting system.",false,"GJR proposes a double majority: 55% of countries and 60% of population.",2);
+
+// xmark
+
 F(1,"World-systems theory","Immanuel Wallerstein: core, semi-periphery, periphery");
 F(1,"Borderless world","Achille Mbembe: fourth freedom, right of abode");
 F(1,"Anthropocene","Dipesh Chakrabarty (2009): species history");
