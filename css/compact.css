@@ -424,3 +424,8 @@ html.space-esade #musicBtn,html.space-esade #music,html.space-esade .country-sel
 [data-theme="dark"] .qglow{box-shadow:inset 0 0 0 2px rgba(200,180,255,.9),inset 0 0 28px 5px rgba(150,120,255,.65),inset 0 -24px 44px -14px rgba(255,214,102,.55)}
 @keyframes fsGlow{0%,100%{opacity:.3}50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.qglow{animation:none;opacity:.8}}
+
+/* Final Socio card: a visible light ring AROUND the card (outer glow), on top of the inner pulse */
+.quizgrid .qcard[data-id="finalsocio"]{animation:fsRing 2.8s ease-in-out infinite}
+@keyframes fsRing{0%,100%{box-shadow:0 0 0 2px rgba(255,214,102,.55),0 0 14px 2px rgba(255,214,102,.45)}50%{box-shadow:0 0 0 3px rgba(255,214,102,1),0 0 30px 8px rgba(255,214,102,.85)}}
+@media (prefers-reduced-motion:reduce){.quizgrid .qcard[data-id="finalsocio"]{animation:none;box-shadow:0 0 0 3px rgba(255,214,102,.9),0 0 22px 6px rgba(255,214,102,.6)}}
