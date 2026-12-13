@@ -24,6 +24,26 @@ justice:{
  fr:["Sociologie · Séances 18–19","Global Justice Report (World Inequality Lab, 2026) · Mbembe, The idea of a borderless world",["Global Justice Report : le plan et ses objectifs","Global Justice Report : travail, genre, sobriété et climat","Global Justice Report : le Fonds, les impôts et un ordre mondial démocratique","Mbembe : la quatrième liberté et la contradiction libérale","Mbembe : mobilité précoloniale, droit d'abode et monde carcéral"],["GJR Objectifs","GJR Travail et climat","GJR Fonds et vote","Mbembe Libéral","Mbembe Afrique"]],
  es:["Sociología · Sesiones 18–19","Global Justice Report (World Inequality Lab, 2026) · Mbembe, The idea of a borderless world",["Global Justice Report: el plan y sus objetivos","Global Justice Report: trabajo, género, suficiencia y clima","Global Justice Report: el Fondo, los impuestos y un orden mundial democrático","Mbembe: la cuarta libertad y la contradicción liberal","Mbembe: movilidad precolonial, derecho de morada y mundo carcelario"],["GJR Objetivos","GJR Trabajo y clima","GJR Fondo y voto","Mbembe Liberal","Mbembe África"]],
  ko:["사회학 · 세션 18–19","Global Justice Report (World Inequality Lab, 2026) · Mbembe, The idea of a borderless world",["Global Justice Report: 계획과 목표","Global Justice Report: 노동, 성평등, 충분성과 기후","Global Justice Report: 기금, 세금, 민주적 세계 질서","Mbembe: 네 번째 자유와 자유주의의 모순","Mbembe: 식민 이전의 이동성, 거주권, 수감 세계"],["GJR 목표","GJR 노동·기후","GJR 기금·투표","Mbembe 자유주의","Mbembe 아프리카"]]},
+final11:{
+ fr:["Sociologie · Examen final, Séances 11–13", "Libéralisme et mérite · Néolibéralisme et plateformes · Alternatives au capitalisme", ["S11 · Libéralisme, mérite et plateformes", "S12 · Néolibéralisme, plateformes et technoféodalisme", "S13 · Coopératives, socialisme et IA solidaire"], ["S11", "S12", "S13"]],
+ es:["Sociología · Examen final, Sesiones 11–13", "Liberalismo y mérito · Neoliberalismo y plataformas · Alternativas al capitalismo", ["S11 · Liberalismo, mérito y plataformas", "S12 · Neoliberalismo, plataformas y tecnofeudalismo", "S13 · Cooperativas, socialismo e IA solidaria"], ["S11", "S12", "S13"]],
+ ko:["사회학 · 기말시험, 세션 11–13", "자유주의와 능력주의 · 신자유주의와 플랫폼 · 자본주의의 대안", ["S11 · 자유주의, 능력주의, 플랫폼", "S12 · 신자유주의, 플랫폼, 기술봉건주의", "S13 · 협동조합, 사회주의, 연대 AI"], ["S11", "S12", "S13"]],
+},
+final14:{
+ fr:["Sociologie · Examen final, Séances 14–15", "La démocratie en mouvement · Populisme, information et pouvoir", ["S14 · La démocratie en mouvement", "S15 · Populisme, information et pouvoir"], ["S14", "S15"]],
+ es:["Sociología · Examen final, Sesiones 14–15", "La democracia en transformación · Populismo, información y poder", ["S14 · La democracia en transformación", "S15 · Populismo, información y poder"], ["S14", "S15"]],
+ ko:["사회학 · 기말시험, 세션 14–15", "변화하는 민주주의 · 포퓰리즘, 정보, 권력", ["S14 · 변화하는 민주주의", "S15 · 포퓰리즘, 정보, 권력"], ["S14", "S15"]],
+},
+final16:{
+ fr:["Sociologie · Examen final, Séances 16–17", "L'État-providence 2026 · Mouvements sociaux", ["S16 · L'État-providence 2026", "S17 · Mouvements sociaux"], ["S16", "S17"]],
+ es:["Sociología · Examen final, Sesiones 16–17", "El Estado de bienestar 2026 · Movimientos sociales", ["S16 · Estado de bienestar 2026", "S17 · Movimientos sociales"], ["S16", "S17"]],
+ ko:["사회학 · 기말시험, 세션 16–17", "2026년 복지국가 · 사회운동", ["S16 · 2026년 복지국가", "S17 · 사회운동"], ["S16", "S17"]],
+},
+final18:{
+ fr:["Sociologie · Examen final, Séances 18–19", "Colonisation et décolonisation · Gouvernance mondiale", ["S18 · Colonisation et décolonisation", "S19 · Gouvernance mondiale"], ["S18", "S19"]],
+ es:["Sociología · Examen final, Sesiones 18–19", "Colonización y descolonización · Gobernanza mundial", ["S18 · Colonización y descolonización", "S19 · Gobernanza mundial"], ["S18", "S19"]],
+ ko:["사회학 · 기말시험, 세션 18–19", "식민화와 탈식민화 · 글로벌 거버넌스", ["S18 · 식민화와 탈식민화", "S19 · 글로벌 거버넌스"], ["S18", "S19"]],
+},
 resistance:{
  fr:["Sociologie · Séances 16–17","Chenoweth, How civil resistance works · Giddens & Sutton, Poverty, social exclusion and welfare",["Chenoweth : les quatre clés du succès","Chenoweth : comment naissent les campagnes et qui les rejoint","Chenoweth : défections et piliers de soutien","Chenoweth : tactiques, réseaux sociaux et règle des 3,5 %","Giddens : exclusion, citoyenneté et trois mondes de l'État-providence","Giddens : réforme de l'État-providence britannique"],["Quatre clés","Naissance et adhésion","Défections","Tactiques et 3,5 %","Théories du welfare","Réforme UK"]],
  es:["Sociología · Sesiones 16–17","Chenoweth, How civil resistance works · Giddens y Sutton, Poverty, social exclusion and welfare",["Chenoweth: las cuatro claves del éxito","Chenoweth: cómo nacen las campañas y quién se une","Chenoweth: deserciones y pilares de apoyo","Chenoweth: tácticas, redes sociales y regla del 3,5 %","Giddens: exclusión, ciudadanía y tres mundos del bienestar","Giddens: reforma del Estado de bienestar británico"],["Cuatro claves","Inicio y adhesión","Deserciones","Tácticas y 3,5 %","Teorías del bienestar","Reforma RU"]],
