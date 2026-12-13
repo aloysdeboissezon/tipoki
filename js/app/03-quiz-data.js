@@ -67,6 +67,7 @@ function closeTo(n,v){const nc=n.replace(/ /g,""),vc=v.replace(/ /g,"");if(!vc)r
   if(lev(nc,vc)<=tol(vc))return true;
   const words=n.split(" "),vws=v.split(" ");
   if(vws.every(vw=>wordHit(words,vw)))return true;                       // every word of the answer is present (typos ok)
+  if(vws.length>=3&&vws.filter(vw=>wordHit(words,vw)).length/vws.length>=.66)return true;   // a long answer given about two thirds: close enough
   return false}
 // a number typed for a numeric question ("30,4 days", "€1,200", "12.5 %"), or null when the answer is not just a number
 function typedNum(s){let t=String(s).trim().toLowerCase().replace(/[€$£%\s]|\b(days?|years?|times|x|eur|euros?)\b/g,"").replace(/[−–]/g,"-");
