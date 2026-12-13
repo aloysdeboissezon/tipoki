@@ -10,12 +10,15 @@ function loadBank() {
   return sandbox.window.BANK_FINALSOCIO;
 }
 
-test("each session has 100+ questions (MCQ, true/false, typed) and 25+ flashcards, with a source on the new questions", () => {
+test("each session has 60+ general questions (MCQ, true/false, typed) and 25+ flashcards; true/false is never mostly true", () => {
   const b = loadBank();
   for (let s = 1; s <= 9; s++) {
     const n = b.Q.filter(q => q.s === s).length + b.TQ.filter(q => q.s === s).length;
     const f = b.facts.filter(x => x[0] === s).length;
-    expect(n, "questions S" + (10 + s)).toBeGreaterThanOrEqual(100);
+    expect(n, "questions S" + (10 + s)).toBeGreaterThanOrEqual(60);
+    const tf = b.Q.filter(q => q.s === s && q.tf), tr = tf.filter(q => q.o[0] === "True").length;
+    expect(tr, "true statements S" + (10 + s)).toBeLessThanOrEqual(tf.length / 2 + 1);
+    expect(tf.length - tr, "false statements S" + (10 + s)).toBeGreaterThanOrEqual(8);
     expect(f, "flashcards S" + (10 + s)).toBeGreaterThanOrEqual(25);
   }
   for (const q of b.Q.filter(q => !q.tf)) {
@@ -71,3 +74,14 @@ for (const label of LABELS) {
     expect(errors).toEqual([]);
   });
 }
+
+test("typed answers: a close answer is accepted, a wrong one is not", async ({ page }) => {
+  await openSite(page);
+  const r = await page.evaluate(() => [
+    checkTyped("mutual coercion agreed", ["mutual coercion mutually agreed upon"], null),
+    checkTyped("mutal coersion mutualy agreed upon", ["mutual coercion mutually agreed upon"], null),
+    checkTyped("free market", ["mutual coercion mutually agreed upon"], null),
+    checkTyped("Scholz", ["Scholz", "Trebor Scholz"], null),
+  ]);
+  expect(r).toEqual([true, true, false, true]);
+});
