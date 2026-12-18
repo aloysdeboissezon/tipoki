@@ -22,7 +22,7 @@ test.describe("About, contact and legal pages", () => {
     const prev = await page.locator("#home .me-panel").boundingBox();
     const box = await nav.boundingBox();
     expect(box.y).toBeGreaterThanOrEqual(prev.y + prev.height);
-    await expect(nav.locator("a")).toHaveCount(5);
+    await expect(nav.locator("a")).toHaveCount(6);
   });
 
   test("the footer is translated", async ({ browser }) => {
