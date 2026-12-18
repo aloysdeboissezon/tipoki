@@ -75,6 +75,10 @@
       "dest": "/quiz-compta.html"
     },
     {
+      "src": "/medecine",
+      "dest": "/medecine.html"
+    },
+    {
       "handle": "filesystem"
     }
   ]
